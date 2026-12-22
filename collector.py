@@ -1,15 +1,10 @@
 """
 트레이딩 시황 브리핑 클라우드 자동 수집기 (GitHub Actions 전용)
 
-클라우드 IP 차단 및 무료 Gemini API 할당량 최적화 파이프라인:
-1. Bloomberg Surveillance:
-   - 공식 YouTube Atom RSS 피드(풀방송 재생목록)로 최신 본방송 URL·제목·전체 챕터/게스트 설명 추출
-   - Gemini API(무료 티어 호환 모드)로 한국어 트레이딩 시황 보고서 JSON 생성
-2. 한경 글로벌마켓 (김현석의 월나우):
-   - 채널 라이브 탭(/streams)에서 가장 최신 날짜의 '[김현석의 월나우-MM월DD일]' 영상 탐지
-   - 오전 9시(KST) 이전 무료 구간에는 Gemini API의 공식 YouTube URL 직접 분석(Part.from_uri) 시도
-   - 이미 회원 전용 전환 시 유료 벽을 우회하지 않고 공개 제목 기반 안전 메타데이터 생성
-3. docs/trading_brief_feed.json 병합 저장 + reports/daily/ 마크다운 아카이브 저장
+3단계 자동 요약 엔진 (카드 등록 없는 완전 무료 우선):
+1순위: Groq 무료 API (GROQ_API_KEY — 신용카드 없이 무료 일일 한도 제공, llama-3.3-70b-versatile)
+2순위: Gemini API (GEMINI_API_KEY — 한경 무료 구간 영상 분석 또는 텍스트 요약)
+3순위: 공식 챕터/제목 안전 폴백 (API 한도 소진 시에도 영상 링크·챕터 목차 손실 없이 저장, 기존 AI 요약은 덮어쓰지 않음)
 """
 
 from __future__ import annotations
@@ -41,11 +36,15 @@ HANKYUNG_STREAMS_URL = (
 )
 
 WEEKDAYS_KO = ["월", "화", "수", "목", "금", "토", "일"]
-DEFAULT_MODEL = "gemini-3.5-flash-lite"
-FALLBACK_MODELS = [
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_FALLBACK_MODELS = [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+]
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_FALLBACK_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
-    "gemini-2.0-flash-lite",
     "gemini-2.0-flash",
 ]
 
@@ -175,9 +174,9 @@ def build_report_prompt(
         "첨부된 유튜브 영상을 직접 분석하여 한국어로 정확하게 정리하세요."
         if used_native_video
         else (
-            "이 방송은 현재 회원 전용(Members only) 상태이므로 유료 본문을 추측하지 말고, 공개된 제목을 바탕으로 핵심 키워드와 관전 포인트를 보수적으로 정리하세요. summaryPoints 첫 항목에 오전 9시 이후 회원 전용 전환으로 제목 기반 요약임을 명시하세요."
+            "이 방송은 현재 회원 전용(Members only) 상태이거나 자막 접근이 제한되어 있으므로, 유료 본문을 추측하지 말고 공개된 제목을 바탕으로 핵심 키워드와 관전 포인트를 보수적으로 정리하세요."
             if is_members_only
-            else "아래 영상의 공식 챕터·게스트 목차와 제목 정보를 충실히 해석하여 한국 개인 투자자가 한눈에 이해할 수 있는 일간 트레이딩 시황 보고서를 작성하세요. 설명란에 없는 가짜 수치는 절대 지어내지 마세요."
+            else "아래 영상의 공식 챕터·게스트 목차와 제목 정보를 충실히 해석하여 한국 개인 투자자가 한눈에 이해할 수 있는 일간 트레이딩 시황 보고서를 작성하세요. 제공된 정보에 없는 가짜 수치는 절대 지어내지 마세요."
         )
     )
 
@@ -188,7 +187,7 @@ def build_report_prompt(
 필수 작성 규칙:
 - 모든 텍스트는 자연스럽고 쉬운 **한국어**로 작성하세요.
 - 영어 금융 용어(PPI, CPI, FOMC, ECB, Multiple, CapEx, Hyperscaler 등)가 나오면 괄호 안에 쉬운 한국어 풀이를 함께 적으세요.
-- 설명란·제목·영상에 없는 가짜 수치를 지어내지 마세요.
+- 설명란·제목·영상에 없는 가짜 수치는 절대 지어내지 마세요.
 - 반드시 아래 JSON 형식 **하나만** 출력하세요.
 
 [방송 정보]
@@ -220,6 +219,49 @@ def build_report_prompt(
 """.strip()
 
 
+def call_groq_json(prompt: str, report_id: str) -> str:
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not api_key:
+        return ""
+
+    configured = os.environ.get("GROQ_MODEL", "").strip()
+    models = list(dict.fromkeys(([configured] if configured else []) + GROQ_FALLBACK_MODELS))
+
+    for model_name in models:
+        try:
+            resp = requests.post(
+                GROQ_API_URL,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": model_name,
+                    "temperature": 0.2,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": "You are a Korean macro and US equity trading analyst. Always respond with valid JSON only in natural Korean.",
+                        },
+                        {"role": "user", "content": prompt},
+                    ],
+                },
+                timeout=45,
+            )
+            if resp.status_code == 200:
+                data = resp.json()
+                content = data["choices"][0]["message"]["content"]
+                if content and content.strip():
+                    print(f"[SUCCESS] {report_id}: Groq 무료 API 한국어 보고서 생성 완료 (모델: {model_name}, {len(content)}자)")
+                    return content
+            else:
+                print(f"[WARN] {report_id}: Groq 모델 {model_name} 응답 오류 ({resp.status_code}): {resp.text[:220]}")
+        except Exception as exc:
+            print(f"[WARN] {report_id}: Groq 모델 {model_name} 호출 예외: {str(exc)[:220]}")
+    return ""
+
+
 def build_deterministic_fallback_report(
     *,
     channel_id: str,
@@ -233,7 +275,6 @@ def build_deterministic_fallback_report(
     description: str,
     is_members_only: bool,
 ) -> dict[str, Any]:
-    """Gemini API 일시적 할당량 소진 시에도 공식 챕터/제목 메타데이터를 손실 없이 구조화해 저장합니다."""
     chapters: list[dict[str, str]] = []
     for line in description.splitlines():
         m = re.match(r"^\s*(\d{2}:\d{2}:\d{2})\s*[-–]\s*(.+?)\s*$", line)
@@ -246,7 +287,7 @@ def build_deterministic_fallback_report(
     if is_members_only:
         summary.insert(0, "오전 9시 이후 회원 전용 전환 상태여서 공개 제목 메타데이터만 안전하게 기록했습니다.")
     else:
-        summary.append("Gemini API 할당량 제한으로 자동 AI 요약 대신 공식 챕터 목차를 우선 저장했습니다. (Google AI Studio 할당량 확인 후 재실행 가능)")
+        summary.append("무료 AI API 키(GROQ_API_KEY 또는 GEMINI_API_KEY 할당량)가 준비되면 AI 한국어 요약이 자동으로 채워집니다.")
 
     return {
         "id": report_id,
@@ -271,13 +312,14 @@ def build_deterministic_fallback_report(
         "bullPoints": [],
         "bearPoints": [],
         "guestHighlights": chapters[:10],
-        "checkpoints": ["Google AI Studio에서 Gemini API 무료/유료 할당량 상태를 확인하면 AI 한국어 요약이 자동 활성화됩니다."],
+        "checkpoints": ["GitHub Secrets에 무료 GROQ_API_KEY를 등록하면 카드 등록 없이 AI 한국어 요약이 자동 활성화됩니다."],
         "isMembersOnly": is_members_only,
         "isUserAdded": False,
+        "_is_fallback": True,
     }
 
 
-def generate_report_via_gemini(
+def generate_report(
     *,
     channel_id: str,
     channel_label: str,
@@ -289,34 +331,18 @@ def generate_report_via_gemini(
     description: str,
     try_native_video: bool,
 ) -> dict[str, Any]:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    configured_model = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
     display_date, weekday_ko = format_korean_date(iso_date)
-
-    if not api_key:
-        print(f"[WARN] GEMINI_API_KEY 미설정 — {report_id} 챕터 메타데이터 폴백 저장")
-        return build_deterministic_fallback_report(
-            channel_id=channel_id,
-            report_id=report_id,
-            iso_date=iso_date,
-            display_date=display_date,
-            weekday_ko=weekday_ko,
-            video_title=video_title,
-            video_url=video_url,
-            duration=duration,
-            description=description,
-            is_members_only=False,
-        )
-
-    client = genai.Client(api_key=api_key)
-    candidate_models = list(dict.fromkeys([configured_model] + FALLBACK_MODELS))
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    configured_gemini = os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    gemini_models = list(dict.fromkeys([configured_gemini] + GEMINI_FALLBACK_MODELS))
 
     is_members_only = False
     raw_text = ""
 
-    # 1) 한경 월나우 무료 구간: Gemini 공식 YouTube URL 직접 분석 우선 시도
-    if try_native_video:
+    # 1) 한경 월나우 무료 구간 + Gemini 키 존재 시: 공식 YouTube 영상 직접 분석 시도
+    if try_native_video and gemini_key:
         try:
+            client = genai.Client(api_key=gemini_key)
             prompt = build_report_prompt(
                 channel_id=channel_id,
                 channel_label=channel_label,
@@ -331,7 +357,7 @@ def generate_report_via_gemini(
                 used_native_video=True,
             )
             resp = client.models.generate_content(
-                model=candidate_models[0],
+                model=gemini_models[0],
                 contents=[
                     types.Part.from_uri(file_uri=video_url, mime_type="video/mp4"),
                     prompt,
@@ -343,12 +369,14 @@ def generate_report_via_gemini(
             )
             if resp.text and resp.text.strip():
                 raw_text = resp.text
-                print(f"[INFO] {report_id}: Gemini 공식 YouTube 영상 직접 분석 성공 ({candidate_models[0]})")
+                print(f"[SUCCESS] {report_id}: Gemini 공식 YouTube 영상 직접 분석 성공!")
         except Exception as exc:
-            print(f"[INFO] {report_id}: YouTube 직접 분석 불가(회원 전용 전환 등): {str(exc)[:180]}")
-            is_members_only = True
+            err_msg = str(exc)
+            print(f"[INFO] {report_id}: Gemini 영상 직접 분석 불가: {err_msg[:180]}")
+            if "403" in err_msg or "PERMISSION_DENIED" in err_msg:
+                is_members_only = True
 
-    # 2) 무료 티어 호환 텍스트 JSON 생성 (Google Search 그라운딩 미사용 -> 무료 할당량 호환!)
+    # 2) 텍스트 기반 AI 요약: Groq 무료 API(1순위) -> Gemini API(2순위)
     if not raw_text:
         prompt = build_report_prompt(
             channel_id=channel_id,
@@ -363,25 +391,33 @@ def generate_report_via_gemini(
             is_members_only=is_members_only,
             used_native_video=False,
         )
-        for model_name in candidate_models:
-            try:
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=0.2,
-                    ),
-                )
-                if resp.text and resp.text.strip():
-                    raw_text = resp.text
-                    print(f"[SUCCESS] {report_id}: Gemini 한국어 보고서 생성 완료 (모델: {model_name}, {len(raw_text)}자)")
-                    break
-            except Exception as exc:
-                print(f"[WARN] {report_id}: 모델 {model_name} 호출 실패: {str(exc)[:220]}")
 
+        # 2-A: Groq 무료 API (신용카드 불필요!)
+        raw_text = call_groq_json(prompt, report_id)
+
+        # 2-B: Groq 미설정 또는 한도 초과 시 Gemini 폴백
+        if not raw_text and gemini_key:
+            client = genai.Client(api_key=gemini_key)
+            for model_name in gemini_models:
+                try:
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.2,
+                        ),
+                    )
+                    if resp.text and resp.text.strip():
+                        raw_text = resp.text
+                        print(f"[SUCCESS] {report_id}: Gemini 한국어 보고서 생성 완료 (모델: {model_name}, {len(raw_text)}자)")
+                        break
+                except Exception as exc:
+                    print(f"[WARN] {report_id}: Gemini 모델 {model_name} 실패: {str(exc)[:200]}")
+
+    # 3) 모든 AI 호출 실패 시: 공식 챕터/제목 폴백 (2번 방식)
     if not raw_text:
-        print(f"[WARN] {report_id}: 모든 Gemini 모델 호출 실패 — 공식 챕터/제목 폴백 보고서로 안전 저장합니다.")
+        print(f"[INFO] {report_id}: AI 요약 미사용 -> 공식 챕터/제목 안전 폴백 생성")
         return build_deterministic_fallback_report(
             channel_id=channel_id,
             report_id=report_id,
@@ -496,12 +532,13 @@ def collect_latest_bloomberg(existing_reports: dict[str, dict[str, Any]], force_
     iso_date = parse_bloomberg_date(latest["title"], latest["published"], today_kst)
     report_id = f"bbg_{iso_date.replace('-', '_')}"
 
-    if not force_refresh and report_id in existing_reports and not existing_reports[report_id].get("isMembersOnly"):
-        print(f"[SKIP] Bloomberg {iso_date} ({report_id}) 이미 수집 완료되어 건너뜁니다.")
+    existing = existing_reports.get(report_id)
+    if not force_refresh and existing and not existing.get("isMembersOnly") and existing.get("sentiment") != "자동수집 (챕터 목차)":
+        print(f"[SKIP] Bloomberg {iso_date} ({report_id}) 이미 AI 요약이 완료되어 건너뜁니다.")
         return None
 
     print(f"[INFO] Bloomberg {iso_date} ({latest['id']}) 설명란 길이: {len(latest['description'])}자")
-    return generate_report_via_gemini(
+    result = generate_report(
         channel_id="bloomberg_surveillance",
         channel_label="Bloomberg Television — Bloomberg Surveillance",
         report_id=report_id,
@@ -512,6 +549,14 @@ def collect_latest_bloomberg(existing_reports: dict[str, dict[str, Any]], force_
         description=latest["description"],
         try_native_video=False,
     )
+
+    # 보호 장치: 기존에 풍부한 AI 보고서가 있는데 새 결과가 폴백이면 덮어쓰지 않음
+    if existing and result.get("_is_fallback") and existing.get("sentiment") != "자동수집 (챕터 목차)":
+        print(f"[KEEP] {report_id}: 기존 상세 보고서를 보존합니다.")
+        return None
+
+    result.pop("_is_fallback", None)
+    return result
 
 
 def collect_today_hankyung(existing_reports: dict[str, dict[str, Any]], force_refresh: bool) -> dict[str, Any] | None:
@@ -539,12 +584,12 @@ def collect_today_hankyung(existing_reports: dict[str, dict[str, Any]], force_re
     report_id = f"hk_{iso_date.replace('-', '_')}"
 
     existing = existing_reports.get(report_id)
-    if not force_refresh and existing and not existing.get("isMembersOnly"):
-        print(f"[SKIP] 한경 월나우 {iso_date} ({report_id}) 이미 무료 구간 본문 수집 완료되어 건너뜁니다.")
+    if not force_refresh and existing and not existing.get("isMembersOnly") and existing.get("sentiment") != "자동수집 (챕터 목차)":
+        print(f"[SKIP] 한경 월나우 {iso_date} ({report_id}) 이미 완료되어 건너뜁니다.")
         return None
 
     print(f"[INFO] 한경 월나우 최신 회차 발견: {iso_date} ({vid}) — {title}")
-    return generate_report_via_gemini(
+    result = generate_report(
         channel_id="hankyung_wallnow",
         channel_label="한경 글로벌마켓 — 김현석의 월나우",
         report_id=report_id,
@@ -555,6 +600,13 @@ def collect_today_hankyung(existing_reports: dict[str, dict[str, Any]], force_re
         description="",
         try_native_video=True,
     )
+
+    if existing and result.get("_is_fallback") and existing.get("sentiment") != "자동수집 (챕터 목차)":
+        print(f"[KEEP] {report_id}: 기존 보고서를 보존합니다.")
+        return None
+
+    result.pop("_is_fallback", None)
+    return result
 
 
 def main() -> None:
