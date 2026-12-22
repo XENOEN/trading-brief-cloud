@@ -1,0 +1,701 @@
+{
+  "channels": [
+    {
+      "id": "bloomberg_surveillance",
+      "name": "Bloomberg Television",
+      "programName": "Bloomberg Surveillance",
+      "channelUrl": "https://www.youtube.com/@markets",
+      "description": "월가 핵심 전략가·이코노미스트·정책 담당자가 매일 출연해 미국 및 글로벌 시황을 분석하는 대표 본방송 (평일 약 2시간 24분).",
+      "scheduleNote": "평일(월~금) 매일 업로드 · 2026년 12월 1일~22일 전 회차 열람 가능",
+      "accentHex": "#0F2942",
+      "isCustom": false
+    },
+    {
+      "id": "hankyung_wallnow",
+      "name": "한경 글로벌마켓",
+      "programName": "김현석의 월나우",
+      "channelUrl": "https://www.youtube.com/@%ED%95%9C%EA%B2%BD%EA%B8%80%EB%A1%9C%EB%B2%8C%EB%A7%88%EC%BC%93/streams",
+      "description": "미국 증시 마감 직후 한국 투자자 관점으로 핵심 이슈를 짚어주는 라이브 방송 (화~토 오전 07:00~08:00 시작).",
+      "scheduleNote": "오전 09:00 이후 회원 전용 전환 · 매일 08:05 자동 수집 예약 활성화됨",
+      "accentHex": "#0E7490",
+      "isCustom": false
+    }
+  ],
+  "reports": [
+    {
+      "id": "bbg_2026_12_22",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-22",
+      "weekdayKo": "화",
+      "displayDate": "12월 22일",
+      "videoTitle": "[오늘 아침 종합] S&P 500 3일 연속 반등 & 앤트로픽 나스닥 100 편입 (12/21 본방송 반영 · 12/22 본방송 업로드 대기)",
+      "videoUrl": "https://www.youtube.com/watch?v=LRcGOILoKEE",
+      "duration": "2:24:14",
+      "sentiment": "단기반등·정책경계",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["3일연속반등", "앤트로픽편입", "OpenAI자금조달", "상원수출통제", "1월10일희토류"],
+      "summaryPoints": [
+        "12월 22일 한국시간 밤 기준 미국 본방송(12/22)은 아직 업로드 전이며, 오늘 새벽 반영된 최신 본방송(12/21)과 장전 핵심 이슈를 통합 정리했습니다.",
+        "S&P 500이 3거래일 +6%, 반도체주가 약 +15% 급반등했고 앤트로픽(Anthropic)의 나스닥 100 편입이 AI 섹터 최대 화두로 떠올랐습니다.",
+        "미 상원이 일요일 특별 회기에서 대중 칩 수출 통제 패키지를 통과시키면서 1월 10일 미·중 무역휴전(희토류) 시한과의 충돌 리스크가 부각됐습니다."
+      ],
+      "macroIndicators": [
+        { "name": "미국 증시 3거래일 반등", "actual": "S&P 500 +6% / 반도체 +15%", "impact": "연말 윈도드레싱·세금손실매도·나스닥100 리밸런싱 수급 유입" },
+        { "name": "OpenAI 대출 심사 강화 (FT)", "actual": "대출기관 조건 강화 보도", "impact": "향후 6개월 매출 변곡점 없을 시 IPO 난항 우려 → AI 인프라 자금 지속성 점검" },
+        { "name": "미 상원 수출통제 패키지", "actual": "일요일 특별회기 통과", "impact": "2027년 1월 10일 미·중 무역휴전(희토류 공급) 연장 데드라인 충돌 경고" }
+      ],
+      "bullPoints": [
+        "앤트로픽의 나스닥 100 편입 및 주말 바이오·AI 모델 성과 발표로 AI 기술 혁신 속도 입증",
+        "AI 설비투자(CapEx)가 2027년 정점 후 완만해지면 시장의 연준 3회 인상 우려는 과도할 수 있음(Aaron Kennon)"
+      ],
+      "bearPoints": [
+        "OpenAI 자금조달 심사 강화는 2027년 AI 데이터센터 투자 지속성의 핵심 변수(Angelo Zino)",
+        "상원 수출통제 강행으로 1월 10일 희토류 합의 파기 시 미·중 갈등 재점화 위험(Ed Mills)"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:03:52", "guest": "Aaron Kennon", "summary": "연말 윈도드레싱과 나스닥100 리밸런싱, 2027년 OpenAI vs Anthropic 경쟁 주목" },
+        { "timestamp": "00:31:17", "guest": "Angelo Zino (CFRA)", "summary": "FT OpenAI 자금조달 보도 — 2027년 AI 인프라 지속성의 3대 핵심 이슈" },
+        { "timestamp": "01:07:02", "guest": "Ed Mills", "summary": "상원 칩 수출통제 통과로 1월 10일 미·중 희토류 무역휴전 붕괴 위험 경고" },
+        { "timestamp": "01:54:23", "guest": "Jay Goldberg", "summary": "앤트로픽 나스닥 100 편입 및 생명과학(바이오) AI 도약 평가" },
+        { "timestamp": "02:10:08", "guest": "Claudia Sahm", "summary": "케빈 워시의 '2% 물가 복귀 속도' 기준 불확실성과 연준 정책 해석" }
+      ],
+      "checkpoints": [
+        "12/22 미국 본방송 업로드 및 내일(12/23 08:05) 한경 월나우 무료 구간 자동 수집 결과 연계 확인",
+        "반도체 3일간 +15% 급등 후 차익실현 매물과 1월 10일 미·중 희토류 데드라인 뉴스 주시"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_21",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-21",
+      "weekdayKo": "월",
+      "displayDate": "12월 21일",
+      "videoTitle": "S&P 500 Set for Longest Winning Run Since October (12/21 본방송)",
+      "videoUrl": "https://www.youtube.com/watch?v=LRcGOILoKEE",
+      "duration": "2:24:14",
+      "sentiment": "단기반등·정책경계",
+      "sentimentType": "BULLISH",
+      "keywords": ["S&P3일연승", "반도체15%반등", "앤트로픽나스닥100", "OpenAI대출강화", "상원수출통제"],
+      "summaryPoints": [
+        "S&P 500이 10월 이후 최장 연승 흐름(3거래일 +6%)을 타며 반도체주도 약 +15% 급반등하는 등 연말 랠리 기대가 살아났습니다.",
+        "앤트로픽(Anthropic)의 나스닥 100 편입 첫날을 맞아 AI 주도권 구도가 OpenAI 단독에서 양강 구도로 재편되는 가운데 OpenAI 대출 심사 강화 보도가 찬물을 끼얹었습니다.",
+        "미 상원이 일요일 특별 회기에서 대중 칩 수출 통제 법안을 통과시켜 내년 1월 10일 미·중 무역휴전(희토류) 연장이 최대 정책 리스크로 부상했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "단기 지수 반등폭", "actual": "S&P 500 +6% / 칩주 +15% (3거래일)", "impact": "선물 +0.4% 추가 상승 출발, 연말 윈도드레싱 수급 유입" },
+        { "name": "연준 긴축 논쟁", "actual": "최대 3회 인상 우려 vs 과도론", "impact": "케빈 워시의 기저 인플레이션 2% 복귀 속도 기준을 둘러싼 해석 분분" }
+      ],
+      "bullPoints": [
+        "연말 기관 수익률 관리(윈도드레싱)와 나스닥 100 리밸런싱이 지수 하단을 지지",
+        "앤트로픽의 바이오·AI 모델 성능 도약이 AI 산업 성장 서사를 재점화"
+      ],
+      "bearPoints": [
+        "FT 보도: OpenAI 자금조달 조건 강화로 AI CapEx(설비투자) 자금줄 경계",
+        "상원 칩 수출 통제 패키지 통과로 1월 10일 중국 희토류 공급 합의 파기 우려"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:03:52", "guest": "Aaron Kennon", "summary": "2027년 증시 전망: 세금손실매도 마무리, 연준 3회 인상 전망은 과도할 수 있음" },
+        { "timestamp": "00:31:17", "guest": "Angelo Zino (CFRA)", "summary": "OpenAI 자금조달과 반도체주: 향후 6개월 매출 변곡점이 IPO 성패 관건" },
+        { "timestamp": "00:41:52", "guest": "Kit Juckes", "summary": "달러 강세 및 글로벌 외환(FX) 시장 방향성" },
+        { "timestamp": "01:07:02", "guest": "Ed Mills", "summary": "미 상원 수출통제 통과와 중국 희토류 보복 가능성 경고" },
+        { "timestamp": "02:18:36", "guest": "Liz Thomas", "summary": "2027년 투자 전략 및 섹터 분산 포인트" }
+      ],
+      "checkpoints": [
+        "반도체 단기 급반등 구간 추격 매수 자제 및 OpenAI/Anthropic 관련 클라우드 수급 비교",
+        "1월 10일 미·중 무역휴전 시한 관련 백악관·상원 입장 차이 추적"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_18",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-18",
+      "weekdayKo": "금",
+      "displayDate": "12월 18일",
+      "videoTitle": "Bloomberg Surveillance 12/18/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=uQ7dKIzwx2E",
+      "duration": "2:24:36",
+      "sentiment": "숨고르기·순환매",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["마이크론호실적후하락", "러트닉청문회", "칩밀수공방", "금융주순환매", "2027자산배분"],
+      "summaryPoints": [
+        "마이크론(MU)이 매출 전년비 +366%($63.61B), EPS $39.93의 초대형 호실적을 발표했으나 전분기 대비 성장·가격 탄력 둔화 우려로 주가가 약 6% 하락했습니다.",
+        "하워드 러트닉 상무장관의 상원 은행위원회 청문회에서 싱가포르(Megaspeed) 경유 엔비디아 칩 밀수 의혹과 통제 공백 책임 공방이 격화됐습니다.",
+        "AI·메모리 숨고르기 속에서 UBS 등은 규제 완화·자본 환원 매력이 있는 미국 은행·금융 섹터를 2027년 순환매 대안으로 제시했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "마이크론(MU) FY27 1Q 실적", "actual": "매출 $63.61B(+366% YoY), EPS $39.93", "impact": "가이던스 상회에도 '뉴스에 매도(-6%)' 반응 — 메모리 사이클 고점 논쟁 점화" },
+        { "name": "러트닉 상무장관 상원 청문회", "actual": "칩 밀수 통제 공백 여야 추궁", "impact": "상무부·의회의 추가 수출 통제 및 제재 압박 확대" }
+      ],
+      "bullPoints": [
+        "마이크론의 전년비 +366% 매출 급증은 AI 하드웨어 절대 수요의 강력함을 재확인(Dan Ives, Keith Lerner)",
+        "은행·금융주는 규제 환경 개선과 자본 환원을 바탕으로 2027년 밸류에이션 재평가 기대(UBS Erika Najarian)"
+      ],
+      "bearPoints": [
+        "호실적에도 주가가 하락한 마이크론 사례는 메모리 가격 상승 탄력 둔화(피크아웃) 경계감을 반영",
+        "워싱턴 청문회 갈등으로 반도체 섹터의 멀티플 상단이 당분간 눌릴 수 있음"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:05:47", "guest": "Keith Lerner (Truist)", "summary": "연말 증시 모멘텀 둔화 진단 및 2027년 큰 그림" },
+        { "timestamp": "00:17:11", "guest": "Michael Shepard (Bloomberg)", "summary": "하워드 러트닉 상무장관 청문회 및 칩 통제 공백 책임 공방 분석" },
+        { "timestamp": "00:30:42", "guest": "Dan Ives", "summary": "AI·테크 강세론 시각에서 본 반도체 변동성 대응" },
+        { "timestamp": "01:19:13", "guest": "Erika Najarian (UBS)", "summary": "미국 대형 은행·금융주 규제 및 2027년 투자 매력" },
+        { "timestamp": "02:05:11", "guest": "Rob Kaplan (Goldman Sachs)", "summary": "2027년 거시경제 균형점과 자본시장 리스크 진단" }
+      ],
+      "checkpoints": [
+        "마이크론(-6%) 여진이 삼성전자·SK하이닉스 등 한국 메모리 반도체 수급에 미치는 영향 점검",
+        "반도체 일변도에서 금융주(XLF) 등 전통 우량주로의 순환매 강도 체크"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_17",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-17",
+      "weekdayKo": "목",
+      "displayDate": "12월 17일",
+      "videoTitle": "Bloomberg Surveillance 12/17/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=naJBiznjkVo",
+      "duration": "2:24:08",
+      "sentiment": "매파경계·밸류재평가",
+      "sentimentType": "BEARISH",
+      "keywords": ["ECB25bp인상", "실업수당18.1만", "PER25%압축", "커스텀칩경쟁", "NDAA동남아차단"],
+      "summaryPoints": [
+        "유럽중앙은행(ECB)이 에너지 충격발 물가 상승을 이유로 정책금리를 25bp 인상(예치금리 2.75%)하고 2026~2027 물가 전망을 3.1%로 상향했습니다.",
+        "블랙록은 경기침체 없이 S&P 500 포워드 PER이 23배→17배(나스닥100 16배)로 20~25% 압축된 저평가 매력을 강조한 반면, Baird는 빅테크 자체 커스텀 칩 경쟁으로 엔비디아 마진 하향을 경고했습니다.",
+        "니콜라스 번스 전 주중대사는 의회가 NDAA를 통해 동남아 경유 칩 밀수 통로를 차단하려 하며 중국 보복 가능성이 높다고 경고했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "ECB 정책금리 결정", "actual": "+25bp 인상 (예치 2.75% / 기준 2.90%)", "impact": "라가르드 매파 기조, 2026~27 물가 전망 3.1% 상향 → 글로벌 금리 긴장" },
+        { "name": "미국 주간 신규 실업수당", "actual": "181,000건 (-14,000건)", "impact": "1969년 이후 최저 수준이나 17개 주 포털 사이버공격 왜곡 가능성 유의" }
+      ],
+      "bullPoints": [
+        "경기침체 없는 20~25% 멀티플 압축은 레버리지 청산 결과로 중장기 저가 매수 기회(BlackRock Russ Koesterich)",
+        "엔비디아에 대한 경쟁 우려는 일부 과장된 측면 존재"
+      ],
+      "bearPoints": [
+        "아마존·구글 자체 AI 커스텀 칩 확산으로 엔비디아 성장·총이익률 모델 하향 필요(Baird Ted Mortonson)",
+        "ECB 금리 인상 재개로 글로벌 중앙은행 완화 기대 후퇴 및 할인율 부담"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:05:34", "guest": "Russ Koesterich (BlackRock)", "summary": "S&P 500 17배·나스닥100 16배 밸류에이션 압축 현상 분석" },
+        { "timestamp": "00:31:22", "guest": "Ted Mortonson (Baird)", "summary": "빅테크 커스텀 칩 경쟁에 따른 엔비디아 신중론" },
+        { "timestamp": "01:49:39", "guest": "ECB Rate Decision & Erik Nelson", "summary": "ECB 25bp 금리 인상 실시간 분석 및 유로화 영향" },
+        { "timestamp": "02:19:52", "guest": "Nicholas Burns (전 주중대사)", "summary": "NDAA 동남아 칩 우회 차단 입법과 중국 보복 가능성 경고" }
+      ],
+      "checkpoints": [
+        "181,000건 실업수당 수치는 사이버공격 노이즈 감안해 차주 수정치 확인 필수",
+        "유로/달러(EUR/USD) 및 글로벌 채권금리 상방 변동성 점검"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_16",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-16",
+      "weekdayKo": "수",
+      "displayDate": "12월 16일",
+      "videoTitle": "Bloomberg Surveillance 12/16/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=SerGhxiYcvQ",
+      "duration": "2:24:17",
+      "sentiment": "변동성·혼조",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["11월소매판매", "핵심소비+0.7%", "엔비디아키맨리스크", "상무부감독", "채권금리"],
+      "summaryPoints": [
+        "미국 11월 헤드라인 소매판매는 주유소 매출 급락(-5.3%)으로 0.0% 보합이었으나, 핵심 소매판매(Control Group)가 +0.7%(예상 +0.4%)로 급등해 미국 소비의 강한 체력을 입증했습니다.",
+        "엔비디아의 키맨 리스크(핵심 경영자 의존도·거버넌스 논란)가 부각되며 기술주·반도체 전반의 변동성이 확대됐습니다.",
+        "중국의 '트럼프 칩 협력 약속' 주장 속에 톰 틸리스 상원의원은 '모든 길은 상무부로 통한다'며 수출 통제 감독 강화를 예고했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "미국 11월 헤드라인 소매판매", "actual": "전월비 0.0% (전년비 +6.2%)", "impact": "유가 하락으로 주유소 매출 -5.3% 감소한 착시 효과" },
+        { "name": "미국 11월 핵심 소매판매", "actual": "전월비 +0.7% (예상 +0.4% 상회)", "impact": "스포츠·의류·가전·온라인·외식 전방위 강세 → 경기침체 우려 불식" }
+      ],
+      "bullPoints": [
+        "핵심 소매판매 +0.7% 서프라이즈로 연말 소비재·유통·이커머스 실적 기대감 강화",
+        "AI 하드웨어 인프라의 구조적 수요는 단기 헤드라인 노이즈와 무관하게 견고(New Street Pierre Ferragu)"
+      ],
+      "bearPoints": [
+        "주도주 엔비디아에 거버넌스·정치 리스크가 중첩되며 기술주 편중 포트폴리오 변동성 확대(Morgan Stanley Lisa Shalett)",
+        "강한 소비 지표가 채권 금리 하락을 가로막아 고밸류 주식에 부담"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:04:41", "guest": "Bloomberg Special", "summary": "엔비디아 키맨 리스크 및 중국 칩 협력 주장 논란 집중 보도" },
+        { "timestamp": "00:52:51", "guest": "Lisa Shalett (Morgan Stanley WM)", "summary": "기술주 변동성 국면의 분산 투자 및 내구성 점검" },
+        { "timestamp": "01:03:47", "guest": "Sen. Thom Tillis", "summary": "'모든 길은 상무부로 통한다' — 칩 수출 통제 및 의회 감독 강화" },
+        { "timestamp": "01:52:46", "guest": "Pierre Ferragu (New Street)", "summary": "글로벌 AI 하드웨어 인프라의 구조적 성장 동력 분석" },
+        { "timestamp": "02:01:00", "guest": "Retail Sales Live", "summary": "11월 소매판매 실시간 발표 — 주유소 제외 핵심 소비 강세 확인" }
+      ],
+      "checkpoints": [
+        "엔비디아 개별 악재가 반도체 지수 전체로 전염되는지 여부 구분",
+        "소비 강세 수혜 업종(임의소비재·유통)과 채권 금리 방향 동시 모니터링"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_15",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-15",
+      "weekdayKo": "화",
+      "displayDate": "12월 15일",
+      "videoTitle": "Bloomberg Surveillance 12/15/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=3z1-JTUNnO8",
+      "duration": "2:24:16",
+      "sentiment": "혼조·경계",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["11월PPI", "근원PPI+0.4%", "에너지하락", "트럼프시진핑G20", "USTR대표출연"],
+      "summaryPoints": [
+        "미국 11월 헤드라인 생산자물가지수(PPI)는 에너지·휘발유 하락 덕분에 전월비 -0.1%(전년비 5.7%)로 둔화됐으나, 근원 PPI가 전월비 +0.4%(전년비 +4.9%)로 끈적하게 나왔습니다.",
+        "전자·데이터센터 부품 등 기업 핵심 원가 압력이 남아 있어 채권·주식 시장 모두 뚜렷한 방향 없이 경계 장세를 보였습니다.",
+        "제이미슨 그리어(Jamieson Greer) 미국 무역대표부(USTR) 대표가 직접 출연해 G20 외교 변화와 대중 무역·관세 정책 방향을 설명했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "미국 11월 헤드라인 PPI", "actual": "전월비 -0.1% / 전년비 +5.7%", "impact": "예상(~5.9%) 하회, 최종재 상품(-1.4%) 및 휘발유 하락 견인" },
+        { "name": "미국 11월 근원 PPI", "actual": "전월비 +0.4% / 전년비 +4.9%", "impact": "예상 소폭 상회 — 기저 물가 및 데이터센터 부품 원가 압력 잔존" }
+      ],
+      "bullPoints": [
+        "유가·휘발유 가격 하락이 소비자와 기업 전반의 에너지 비용 부담을 실질적으로 완화",
+        "이익 내구성이 검증된 대형 우량주와 크레딧 채권 중심 선별 투자 유효"
+      ],
+      "bearPoints": [
+        "근원 PPI +0.4%의 끈적함이 확인되면서 통화정책 완화 기대 제약",
+        "트럼프-시진핑 G20 구도와 동맹국 마찰 가능성으로 관세 민감주 불확실성 지속"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:04:07", "guest": "Julian Emanuel (Evercore ISI)", "summary": "연말 증시 밸류에이션과 2027년 퀀트·주식 전략" },
+        { "timestamp": "00:31:25", "guest": "Angelo Zino (CFRA)", "summary": "빅테크·반도체 업종 실적 모멘텀 점검" },
+        { "timestamp": "01:27:47", "guest": "Greg Peters (PGIM Credit)", "summary": "회사채·크레딧 시장 스프레드와 채권 투자 기회" },
+        { "timestamp": "01:51:19", "guest": "Jamieson Greer (USTR 대표)", "summary": "미국 행정부의 대중·글로벌 무역 협상 및 관세 프레임워크" },
+        { "timestamp": "02:01:03", "guest": "November PPI & Stephanie Roth", "summary": "11월 PPI 발표 실시간 해석 — 헤드라인 안도 vs 근원 끈적함" }
+      ],
+      "checkpoints": [
+        "헤드라인 물가 하락만 보고 금리 하락에 과도하게 베팅하지 않도록 근원 물가 반응 주시",
+        "미국 10년물 국채금리와 달러인덱스(DXY) 방향성 체크"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_14",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-14",
+      "weekdayKo": "월",
+      "displayDate": "12월 14일",
+      "videoTitle": "Bloomberg Surveillance 12/14/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=b2FPS5uSTaM",
+      "duration": "2:24:38",
+      "sentiment": "혼조·기대",
+      "sentimentType": "BULLISH",
+      "keywords": ["연말포지셔닝", "S&P500_8600", "하이퍼스케일러", "엔비디아수출통제", "마이애미G20"],
+      "summaryPoints": [
+        "2026년 마지막 풀 거래주가 시작된 가운데, JP모건 프라이빗뱅크(Abby Yoder)는 비관적 투자심리와 가벼워진 포지션이 오히려 반등 발판이라며 S&P 500 8,600 목표를 제시했습니다.",
+        "AI 섹터 내에서는 규제에 민감한 순수 반도체 하드웨어보다 잉여현금흐름이 탄탄한 빅테크 클라우드(하이퍼스케일러) 선호가 부각됐습니다.",
+        "미 상원의 엔비디아 칩 대중 수출 단속 강화 움직임과 AI 규제 확대 우려가 정책 리스크로 제기됐습니다."
+      ],
+      "macroIndicators": [
+        { "name": "연말 거시지표 주간 개시", "actual": "PPI·소매판매·ECB 금리 대기", "impact": "물가·소비·중앙은행 결정을 앞둔 연말 포지션 재정비" },
+        { "name": "미 상원 엔비디아 규제 착수", "actual": "첨단 칩 수출 통제 강화 추진", "impact": "반도체 하드웨어 업종 정책 할인 요인 부상" }
+      ],
+      "bullPoints": [
+        "약화된 심리와 비어 있는 포지션은 작은 호재에도 멀티플 확장으로 이어질 수 있음(JPMorgan Abby Yoder)",
+        "최근 반도체·기술주 급락은 펀더멘털 대비 과도한 측면 존재"
+      ],
+      "bearPoints": [
+        "AI 성과 공유 명분의 정부 개입(규제) 확대 우려(Cato Institute Jennifer Huddleston)",
+        "엔비디아 수출 통제 강화 및 메모리 가격 부담 우려"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:40:21", "guest": "Michael Gapen (Morgan Stanley)", "summary": "미국 거시경제 및 연말 물가·성장 경로 분석" },
+        { "timestamp": "01:04:26", "guest": "Annmarie Hordern (Bloomberg)", "summary": "미 상원의 엔비디아 칩 대중 수출 단속 강화 추진 보도" },
+        { "timestamp": "01:31:03", "guest": "Jennifer Huddleston (Cato)", "summary": "AI·빅테크에 대한 미국 정부의 미시적 규제 개입 경고" },
+        { "timestamp": "01:41:59", "guest": "Abby Yoder (JPMorgan PB)", "summary": "비관 심리 반전 기대 — 미국 주식 강세(S&P 500 8,600) 및 하이퍼스케일러 선호" },
+        { "timestamp": "01:52:52", "guest": "Alexander Stubb (핀란드 대통령)", "summary": "우크라이나 안보와 서방 지원 유지, 외교 채널 병행 강조" }
+      ],
+      "checkpoints": [
+        "빅테크 클라우드(하이퍼스케일러) vs 반도체 하드웨어 상대 강도 비교",
+        "의회발 엔비디아 수출 통제 뉴스 헤드라인 지속 모니터링"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_11",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-11",
+      "weekdayKo": "금",
+      "displayDate": "12월 11일",
+      "videoTitle": "Bloomberg Surveillance 12/11/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=4EELj02WhMY",
+      "duration": "2:24:31",
+      "sentiment": "진정·저가매수",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["AI급락진정", "유가급락·금리하락", "소비재실적", "해외증시저평가", "연말분산"],
+      "summaryPoints": [
+        "연이은 AI·기술주 급락세가 일단 진정 국면에 진입했으며, 국제 유가 급락이 국채 금리 하락으로 이어지며 주식시장 숨통을 틔웠습니다.",
+        "골드만삭스(Brooke Roach)는 랄프로렌·빅토리아시크릿 등 미국 소매·소비재 기업들의 연말 소비 건전성을 점검했습니다.",
+        "미국 기술주 변동성이 커진 틈을 타 해외 주식(밸류에이션 매력)과 멀티에셋 분산 전략이 주목받았습니다."
+      ],
+      "macroIndicators": [
+        { "name": "국제 유가 & 국채 금리", "actual": "유가 급락 → 국채 금리 동반 하락", "impact": "전일 CPI 둔화 흐름과 맞물려 금리 부담 완화" },
+        { "name": "고용·소비 체력 (ADP / GS)", "actual": "고용 완만·일부 소비재 선방", "impact": "경기 급랭 없이 연말 소비 유지 여부 확인" }
+      ],
+      "bullPoints": [
+        "유가 급락과 채권금리 안정이 AI 급락 진정과 연말 포트폴리오 리밸런싱에 우호적",
+        "미국 외 글로벌 증시의 밸류에이션 매력이 상대적으로 부각(Harris Associates David Herro)"
+      ],
+      "bearPoints": [
+        "AI 주도주 급락 후유증으로 기술주 투자심리 회복에는 시간 필요",
+        "변동성 장세 속 추격 매수보다 현금·멀티에셋 리스크 관리 중요(Voya Barbara Reinhard)"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:05:00", "guest": "Barbara Reinhard (Voya IM)", "summary": "변동성 롤러코스터 장세의 멀티에셋 연말 포지셔닝" },
+        { "timestamp": "00:40:00", "guest": "Nela Richardson (ADP)", "summary": "미국 노동시장 흐름과 소비 여력 진단" },
+        { "timestamp": "01:15:00", "guest": "Brooke Roach (Goldman Sachs)", "summary": "랄프로렌·빅토리아시크릿 등 미국 소매·소비재 업황 점검" },
+        { "timestamp": "01:45:00", "guest": "David Herro (Harris Associates)", "summary": "해외 저평가 가치주 및 글로벌 분산 투자 기회" }
+      ],
+      "checkpoints": [
+        "유가 하락이 다음 주 PPI·소매판매 지표에 미치는 디스인플레이션 효과 확인",
+        "AI 기술주 바닥 다지기 여부와 소비재·해외주 순환매 체크"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_10",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-10",
+      "weekdayKo": "목",
+      "displayDate": "12월 10일",
+      "videoTitle": "Bloomberg Surveillance 12/10/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=kA84PnZrzRQ",
+      "duration": "2:28:04",
+      "sentiment": "물가안도·채권매력",
+      "sentimentType": "BULLISH",
+      "keywords": ["11월CPI하락", "근원CPI+0.2%", "휘발유-8.6%", "실질금리매력", "AI데이터센터금융"],
+      "summaryPoints": [
+        "미국 11월 헤드라인 CPI가 휘발유(-8.6%)·에너지(-4.6%) 급락에 힘입어 전월비 -0.1%(전년비 3.7%) 하락했고, 근원 CPI도 전월비 +0.2%(전년비 2.9%)로 직전 3개월(+0.3%) 대비 둔화됐습니다.",
+        "블랙록 채권 총괄 릭 리더(Rick Rieder)는 전일 FOMC 25bp 인상 이후 높아진 실질금리와 우량 채권의 인컴 매력을 강조했습니다.",
+        "AI 데이터센터 설비투자 자금조달이 빅테크 보증 의존에서 담보·단기 구조로 재편되는 변화와 주택 구매력·단위노동비용 생산성 지표가 집중 논의됐습니다."
+      ],
+      "macroIndicators": [
+        { "name": "미국 11월 헤드라인 CPI", "actual": "전월비 -0.1% / 전년비 +3.7%", "impact": "휘발유 -8.6%, 에너지 -4.6% 급락이 물가 하방 견인(단, 식품 +0.5%·주거비 +0.4%)" },
+        { "name": "미국 11월 근원 CPI", "actual": "전월비 +0.2% / 전년비 +2.9%", "impact": "3개월 연속 +0.3%에서 둔화 — 전일 매파 FOMC 충격 일부 완화" }
+      ],
+      "bullPoints": [
+        "근원 CPI +0.2% 둔화로 인플레이션 재가속 공포가 한풀 꺾이며 채권·증시 안도",
+        "높은 실질금리 환경에서 우량 채권(Fixed Income)의 위험 대비 수익률 매력 부각(BlackRock Rick Rieder)"
+      ],
+      "bearPoints": [
+        "주거비(+0.4%)와 식료품(+0.5%) 상승세가 이어져 2% 목표 도달까지는 여전히 거리 존재",
+        "AI 데이터센터 자금조달 구조가 까다로워지며 레버리지 프로젝트 부담 확대"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:10:00", "guest": "Rick Rieder (BlackRock)", "summary": "FOMC 이후 실질금리·우량 크레딧 채권 전략과 CPI 해석" },
+        { "timestamp": "00:50:00", "guest": "Gary Cohn (IBM 부회장)", "summary": "기업 AI 투자 자금조달 구조 변화와 생산성 전망" },
+        { "timestamp": "01:30:00", "guest": "Esther George (전 캔자스시티 연은 총재)", "summary": "연준 25bp 인상 배경과 향후 통화정책 제약 요인" }
+      ],
+      "checkpoints": [
+        "CPI 둔화가 다음 주 PPI·소매판매까지 이어지는지 연속성 확인",
+        "고금리 환경에서 주택·금리 민감주 및 AI 데이터센터 자금조달 뉴스 체크"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_09",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-09",
+      "weekdayKo": "수",
+      "displayDate": "12월 09일",
+      "videoTitle": "Bloomberg Surveillance 12/9/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=o630NUCQscw",
+      "duration": "2:24:19",
+      "sentiment": "매파긴축·경계",
+      "sentimentType": "BEARISH",
+      "keywords": ["FOMC25bp인상", "기준금리4.00~4.25%", "만장일치12대0", "엔비디아10Q", "연준독립성"],
+      "summaryPoints": [
+        "12월 FOMC에서 연준이 만장일치(12-0)로 기준금리를 25bp 인상해 4.00%~4.25%로 올렸으며, 견조한 성장(2026년 GDP 전망 2.9%)과 높은 물가 경계심을 재확인했습니다.",
+        "마이크 펜스 전 부통령과 패트릭 하커 전 필라델피아 연은 총재가 출연해 연준의 금리 경로와 정치적 압박 속 통화정책 신뢰도를 논의했습니다.",
+        "엔비디아의 10-Q 분기보고서 제출 난관과 지배구조 이슈가 대형 기술주 독주 체제에 부담으로 작용했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "12월 FOMC 기준금리 결정", "actual": "+25bp 인상 (4.00%~4.25%, 12-0 만장일치)", "impact": "2026년 마지막 회의에서 인플레이션 대응 긴축 단행" },
+        { "name": "FOMC 경제전망(SEP)", "actual": "실질 GDP 2026 2.9% / 2027 2.5%, 실업률 4.1~4.2%", "impact": "탄탄한 내수·설비투자·생산성을 근거로 매파적 스탠스 유지" }
+      ],
+      "bullPoints": [
+        "연준이 2026~2027년 탄탄한 성장(2.9% → 2.5%)과 높은 생산성을 공식 확인해 경기침체 우려는 낮음",
+        "AI 투자 속도 조절이 중기적으로 인플레이션 압력을 낮출 수 있다는 시각"
+      ],
+      "bearPoints": [
+        "만장일치 25bp 금리 인상으로 밸류에이션 할인율 압박과 성장주 조정 압력 확대",
+        "엔비디아 10-Q 보고서·지배구조 불확실성이 메가캡 기술주 심리를 압박"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:10:00", "guest": "Sarah Hunt (Alpine Saxon Woods)", "summary": "FOMC 금리 결정과 대형 기술주 지배구조 리스크 대응" },
+        { "timestamp": "00:45:00", "guest": "Mike Pence (전 미국 부통령)", "summary": "워싱턴 경제·무역 정책과 연준을 둘러싼 정치 환경" },
+        { "timestamp": "01:25:00", "guest": "Patrick Harker (전 필라델피아 연은 총재)", "summary": "연준 최종금리(Terminal Rate) 경로와 커뮤니케이션 전략" }
+      ],
+      "checkpoints": [
+        "내일(12/10) 발표될 11월 CPI가 연준의 25bp 인상 결정을 정당화하는지, 아니면 완화 여지를 주는지 확인",
+        "엔비디아 10-Q 공시 진행 상황 및 나스닥 지지선 체크"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_08",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-08",
+      "weekdayKo": "화",
+      "displayDate": "12월 08일",
+      "videoTitle": "Bloomberg Surveillance 12/8/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=tKxYfWzq9m8",
+      "duration": "2:24:23",
+      "sentiment": "반등시도·관망",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["기술주반등시도", "유럽증시전망", "관세선적급증", "셰브론원유", "AI부채공급"],
+      "summaryPoints": [
+        "연속 하락 이후 미국 증시가 반등을 시도한 가운데, 댄 아이브스(Dan Ives)는 낙폭 과대 기술주의 반등 가능성을, 씨티그룹(Beata Manthey)은 유럽 주식 전략을 제시했습니다.",
+        "LA 항만청장(Gene Seroka)은 관세 시행을 앞둔 기업들의 선적 러시(Front-loading)로 항만 물동량이 사상 최대 수준을 기록하고 있다고 밝혔습니다.",
+        "셰브론(Chevron) CEO 마이클 워스는 글로벌 원유 시장의 취약성을 짚었으며, 2027년 AI 인프라 확충에 따른 회사채 발행 급증 리스크가 논의됐습니다."
+      ],
+      "macroIndicators": [
+        { "name": "LA 항만 물동량 (관세 선반영)", "actual": "사상 최대 수준 선적 러시", "impact": "관세 발효 전 수입 물량 선집행 → 단기 물류·재고 왜곡 가능" },
+        { "name": "FOMC 첫날 개막", "actual": "내일(12/9) 금리 결정 대기", "impact": "금리 인상 폭과 점도표(SEP) 경계감 속 제한적 반등" }
+      ],
+      "bullPoints": [
+        "연속 하락으로 기술적 과매도 구간에 진입한 빅테크·AI 종목의 단기 반등 매력(Dan Ives)",
+        "유럽 증시의 밸류에이션 할인과 글로벌 분산 기회(Citi Beata Manthey)"
+      ],
+      "bearPoints": [
+        "엔비디아 공시·의회 수출 통제 조사 등 기술주 규제 노이즈 지속",
+        "2027년 AI 인프라 투자를 위한 대규모 부채(회사채) 공급 증가가 크레딧 시장에 부담 가능"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:15:00", "guest": "Beata Manthey (Citigroup)", "summary": "유럽 증시 전망 및 글로벌 주식 지역별 배분 전략" },
+        { "timestamp": "00:35:00", "guest": "Dan Ives", "summary": "낙폭 과대 AI·테크주 반등 조건 및 핵심 종목 점검" },
+        { "timestamp": "01:05:00", "guest": "Michael Wirth (Chevron CEO)", "summary": "글로벌 원유 수급 취약성과 에너지 투자 전망" },
+        { "timestamp": "01:40:00", "guest": "Gene Seroka (LA 항만청장)", "summary": "관세 시행 전 수입 물량 선적 급증과 공급망 동향" }
+      ],
+      "checkpoints": [
+        "내일(12/9) FOMC 금리 결정 전 포지션 축소 및 변동성 대비",
+        "관세 선적 러시 이후 내년 1분기 수입·운임 둔화 가능성 염두"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_07",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-07",
+      "weekdayKo": "월",
+      "displayDate": "12월 07일",
+      "videoTitle": "Bloomberg Surveillance 12/7/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=oMuwg4SxBSY",
+      "duration": "2:24:16",
+      "sentiment": "약세·변동성확대",
+      "sentimentType": "BEARISH",
+      "keywords": ["엔비디아조사확대", "테슬라SpaceX합병무산", "세금손실매도", "FOMC·CPI대기", "사이버보안비용"],
+      "summaryPoints": [
+        "엔비디아를 둘러싼 조사 확대와 기술주 매도세 속에 연말 세금손실매도(Tax-loss harvesting)가 겹치며 변동성이 확대됐습니다.",
+        "테슬라-스페이스X(Tesla-SpaceX) 합병 논의가 밸류에이션 이견과 기업 지배구조 리스크로 최종 무산되며 빅테크 투자심리에 부담을 주었습니다.",
+        "이번 주 FOMC 금리 결정(12/9)과 11월 CPI(12/10)를 앞두고 거시 불확실성과 기업의 사이버보안 비용 증가(IT 예산 압박)가 핵심 이슈로 다뤄졌습니다."
+      ],
+      "macroIndicators": [
+        { "name": "빅 이벤트 주간 개시", "actual": "12/9 FOMC · 12/10 CPI 예정", "impact": "금리 인상 여부와 물가 방향을 확인하기 전 위험자산 경계" },
+        { "name": "테슬라-SpaceX 합병 무산", "actual": "밸류에이션·거버넌스 이견으로 종료", "impact": "대형 성장주 지배구조 리스크 부각 및 단기 수급 출렁임" }
+      ],
+      "bullPoints": [
+        "연말 세금손실매도로 과도하게 눌린 우량주에서는 저가 분할 매수 기회 모색(Charles Schwab Kevin Gordon)",
+        "HSBC 등 일부 글로벌 전략가는 과도한 비관론 이후 반등 가능성 점검"
+      ],
+      "bearPoints": [
+        "엔비디아 조사 심화와 테슬라-SpaceX 합병 무산으로 대형 테크주 신뢰 흔들림(Baird Ted Mortonson)",
+        "사이버보안 지출 급증이 기업의 일반 IT·소프트웨어 예산을 잠식할 우려"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:10:00", "guest": "Kevin Gordon (Charles Schwab)", "summary": "연말 세금손실매도와 FOMC·CPI 주간 거시 전략" },
+        { "timestamp": "00:35:00", "guest": "Kate Kalutkiewicz (McLarty)", "summary": "대중 무역·관세 정책 및 공급망 리스크 점검" },
+        { "timestamp": "01:00:00", "guest": "Ted Mortonson (Baird)", "summary": "엔비디아 조사 여파와 테크 섹터 매도세·사이버보안 비용 분석" },
+        { "timestamp": "01:40:00", "guest": "Julian Emanuel / Max Kettner", "summary": "2027년 거시 변동성 대비 포트폴리오 전략" }
+      ],
+      "checkpoints": [
+        "수요일 FOMC와 목요일 CPI 전까지 레버리지 축소 및 현금 비중 유지",
+        "엔비디아·테슬라 등 메가캡 개별 악재의 지수 전이 여부 주시"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_04",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-04",
+      "weekdayKo": "금",
+      "displayDate": "12월 04일",
+      "videoTitle": "Bloomberg Surveillance 12/4/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=A2XbKduJkVE",
+      "duration": "2:27:18",
+      "sentiment": "고용충격·혼조",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["11월고용-6000명", "실업률4.0%", "이전치-7.8만하향", "임금+3.0%", "OECD경제전망"],
+      "summaryPoints": [
+        "미국 11월 비농업고용(NFP)이 -6,000명 감소해 시장 예상(+8.6만~9만명)을 크게 밑돌았고, 9~10월 고용도 합산 78,000명 하향 수정되며 고용 둔화 충격이 발생했습니다.",
+        "반면 실업률은 노동력 축소 영향으로 4.0%(전월 4.1%)로 소폭 내려갔고, 시간당 평균임금은 전년비 +3.0%로 예상에 부합해 해석이 엇갈렸습니다.",
+        "OECD 수석 이코노미스트와 Ramp 실시간 기업지출 데이터를 통해 글로벌 성장 둔화 폭과 연준 정책 대응 여력이 집중 논의됐습니다."
+      ],
+      "macroIndicators": [
+        { "name": "미국 11월 비농업고용(NFP)", "actual": "-6,000명 (예상 +8.6~9.0만명 하회)", "impact": "9~10월 합산 -78,000명 하향 수정 — 고용 모멘텀 급랭 신호" },
+        { "name": "실업률 & 시간당 임금", "actual": "실업률 4.0%(-0.1%p) / 임금 +0.2% MoM (+3.0% YoY)", "impact": "노동참가 축소로 실업률은 하락, 임금 물가는 안정 수준" }
+      ],
+      "bullPoints": [
+        "고용 둔화와 임금 안정(+3.0% YoY)은 연준의 추가 긴축 명분을 약화시켜 채권시장에 안도감 제공",
+        "실시간 기업 지출 데이터(Ramp) 기준 기업 활동의 급격한 붕괴는 아직 제한적"
+      ],
+      "bearPoints": [
+        "비농업고용 마이너스 전환(-6,000명)과 대규모 하향 수정(-7.8만)은 경기 둔화 경계감 자극",
+        "고용은 식는데 물가가 높게 유지될 경우 스태그플레이션성 딜레마 우려(NewEdge Cameron Dawson)"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:15:00", "guest": "Cameron Dawson (NewEdge Wealth)", "summary": "고용 충격 속 주식 밸류에이션과 중기 포지셔닝 전략" },
+        { "timestamp": "00:50:00", "guest": "Stefano Scarpetta (OECD 수석 이코노미스트)", "summary": "2027년 글로벌 경제 성장 전망 및 정책 리스크" },
+        { "timestamp": "01:30:00", "guest": "Ara Kharazian (Ramp)", "summary": "실시간 법인 지출 데이터로 본 미국 기업 경기 체력" },
+        { "timestamp": "02:00:00", "guest": "Claudia Sahm / Dan Ives", "summary": "11월 고용보고서 즉각 반응 및 연준·테크주 영향 분석" }
+      ],
+      "checkpoints": [
+        "고용 둔화(-6,000명)에도 다음 주 12/9 FOMC가 물가 대응 긴축을 강행할지 여부 핵심 주시",
+        "미 국채 2년물·10년물 금리 스프레드 반응 체크"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_03",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-03",
+      "weekdayKo": "목",
+      "displayDate": "12월 03일",
+      "videoTitle": "Bloomberg Surveillance 12/3/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=Ns1hwxWmS94",
+      "duration": "2:24:19",
+      "sentiment": "관망·고용대기",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["11월고용대기", "에너지지정학", "원자재시장", "연말자산배분", "물가경로"],
+      "summaryPoints": [
+        "내일(12/4) 발표될 미국 11월 고용보고서를 앞두고 월가 전략가들이 연말 전술적 자산배분과 방어 전략을 점검했습니다.",
+        "전 백악관 에너지 고문 아모스 호크스타인(Amos Hochstein)이 출연해 글로벌 에너지 안보와 원유·원자재 가격의 지정학 변수를 분석했습니다.",
+        "클라우디아 삼(Claudia Sahm)은 노동시장 냉각 조짐과 인플레이션 압력 사이에서 연준이 직면한 정책 난제를 진단했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "11월 비농업고용 발표 전야", "actual": "12/4(금) 발표 대기", "impact": "고용 탄력 여부에 따라 12월 FOMC 금리 결정 기대감 좌우" },
+        { "name": "글로벌 에너지·원자재", "actual": "지정학 리스크 상존", "impact": "유가 방향이 헤드라인 물가와 중앙은행 경로의 핵심 변수" }
+      ],
+      "bullPoints": [
+        "연말 분산 투자(주식·채권·원자재 균형)로 변동성 완화 및 저평가 섹터 선별 접근 유효(Edward Jones Angelo Kourkafas)"
+      ],
+      "bearPoints": [
+        "에너지 지정학 충격 재발 시 인플레이션이 다시 자극될 위험(Amos Hochstein)",
+        "고용 지표 서프라이즈(급랭 또는 과열) 양방향 변동성 경계"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:15:00", "guest": "Angelo Kourkafas (Edward Jones)", "summary": "연말 마지막 구간 전술적 자산배분 및 섹터 전략" },
+        { "timestamp": "00:55:00", "guest": "Claudia Sahm (New Century Advisors)", "summary": "미국 고용·물가 균형과 연준 통화정책 딜레마" },
+        { "timestamp": "01:35:00", "guest": "Amos Hochstein (TWG Global)", "summary": "글로벌 에너지 안보, 원유 수급 및 지정학 리스크 분석" }
+      ],
+      "checkpoints": [
+        "12/4(금) 미국 11월 비농업고용·실업률·임금 지표 발표 전 무리한 방향성 베팅 자제",
+        "유가 및 에너지 섹터(XLE) 변동성 모니터링"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_02",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-02",
+      "weekdayKo": "수",
+      "displayDate": "12월 02일",
+      "videoTitle": "Bloomberg Surveillance 12/2/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=TwSj_YUbOP8",
+      "duration": "2:24:18",
+      "sentiment": "조정·기대치하향",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["AI기대치조정", "멀티플압축", "미국채금리", "전뉴욕연은총재", "사모펀드시각"],
+      "summaryPoints": [
+        "직전 랠리 이후 증시가 조정을 받는 가운데, AI 인프라에 대한 과도한 기대치가 낮아지며 밸류에이션 멀티플(주가 배수)이 압축되는 과정이 분석됐습니다.",
+        "윌리엄 더들리(William Dudley) 전 뉴욕 연은 총재가 출연해 미국 국채 금리 경로와 인플레이션 대응을 위한 연준의 통화정책 선택지를 짚었습니다.",
+        "칼라일 그룹 데이비드 루벤스타인 공동회장은 사모시장과 거시경제 체력, 2027년 자본시장 딜(M&A) 전망을 공유했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "증시 멀티플 조정", "actual": "AI 인프라 기대치 하향 → 밸류 압축", "impact": "실적 기준(눈높이) 재조정 국면 진입" },
+        { "name": "미국 국채·통화정책", "actual": "물가 경계 속 금리 상방 압력 점검", "impact": "전직 연준 수뇌부 중심의 긴축 지속 가능성 논의" }
+      ],
+      "bullPoints": [
+        "과열됐던 AI 기대치와 밸류에이션이 낮아지는 과정은 향후 실적 발표 시 서프라이즈 허들을 낮추는 긍정적 효과(Truist Keith Lerner)",
+        "사모시장 및 기업 펀더멘털 전반은 급격한 침체와 거리가 있음(Carlyle David Rubenstein)"
+      ],
+      "bearPoints": [
+        "연준의 물가 경계가 길어지면 미 국채 금리가 주식 밸류에이션을 계속 압박(William Dudley)",
+        "AI 인프라 투자 수익성(ROI) 검증 요구가 강해지며 변동성 확대"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:10:00", "guest": "Keith Lerner (Truist)", "summary": "랠리 후 주식 조정과 AI 인프라 기대치·멀티플 재조정 분석" },
+        { "timestamp": "00:50:00", "guest": "William Dudley (전 뉴욕 연은 총재)", "summary": "미 국채 금리 경로와 연준의 인플레이션 대응 과제" },
+        { "timestamp": "01:30:00", "guest": "David Rubenstein (Carlyle Group)", "summary": "미국 경제 체력과 글로벌 사모시장·자본시장 전망" }
+      ],
+      "checkpoints": [
+        "AI 인프라 관련주의 실적 추정치 변화와 밸류에이션 지지 구간 확인",
+        "미국 10년물 국채금리 상승 시 성장주 하방 민감도 점검"
+      ]
+    },
+    {
+      "id": "bbg_2026_12_01",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-01",
+      "weekdayKo": "화",
+      "displayDate": "12월 01일",
+      "videoTitle": "Bloomberg Surveillance 12/1/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=s4SDsIpgAQM",
+      "duration": "2:26:37",
+      "sentiment": "경계·옥석가리기",
+      "sentimentType": "CAUTIOUS",
+      "keywords": ["12월첫거래", "AI트레이드검증", "엔비디아수출규제", "미중무역휴전", "물가안일함경고"],
+      "summaryPoints": [
+        "12월 첫 거래일을 맞아 'AI 트레이드의 모멘텀이 둔화되고 있는가'와 막대한 설비투자(CapEx)를 기업 이익으로 증명해야 하는 2027년 옥석 가리기가 핵심 화두로 떠올랐습니다.",
+        "엔비디아에 대한 대중 칩 수출 통제 압박과 공급망 균열, 미·중 무역휴전 위협 요인이 집중 점검됐습니다(China Beige Book Leland Miller).",
+        "프린시펄 자산운용(Seema Shah)은 목표치를 웃도는 인플레이션에 대한 시장의 안일함과 연준의 더 매파적인 금리 인상 경로 가능성을 경고했습니다."
+      ],
+      "macroIndicators": [
+        { "name": "12월 시장 개시 & 물가 경계", "actual": "인플레이션 목표 상회 지속", "impact": "시장의 금리 안일함 경계 — 연준 추가 인상 가능성 대두" },
+        { "name": "미·중 칩 수출 통제 압박", "actual": "엔비디아 수출 규제 검증 강화", "impact": "12월 내내 반도체 섹터를 압박한 정책 리스크의 출발점" }
+      ],
+      "bullPoints": [
+        "2027년을 앞두고 단순 AI 테마주가 아닌 실제 이익으로 증명하는 승자 기업으로 자금이 집중되는 건강한 차별화 장세"
+      ],
+      "bearPoints": [
+        "인플레이션이 목표를 웃도는데도 시장이 연준의 긴축 의지를 과소평가하고 있을 위험(Principal Seema Shah)",
+        "미·중 무역휴전 흔들림과 엔비디아 수출 통제 강화(Leland Miller, Ted Mortonson)"
+      ],
+      "guestHighlights": [
+        { "timestamp": "00:10:00", "guest": "Seema Shah (Principal AM)", "summary": "인플레이션에 대한 시장의 안일함과 연준 추가 금리 인상 리스크 경고" },
+        { "timestamp": "00:50:00", "guest": "Leland Miller (China Beige Book)", "summary": "중국 경기 실상과 미·중 무역휴전·칩 수출 통제 충돌 분석" },
+        { "timestamp": "01:30:00", "guest": "Ted Mortonson (Baird)", "summary": "AI 트레이드 모멘텀 둔화 점검 및 2027년 테크 승자·패자 차별화" }
+      ],
+      "checkpoints": [
+        "12월 주요 이벤트(12/4 고용, 12/9 FOMC, 12/10 CPI, 12/15 PPI, 12/17 ECB) 일정표 기준 리스크 관리",
+        "AI CapEx 대비 실제 매출·마진이 확인되는 핵심 종목 위주 압축"
+      ]
+    },
+    {
+      "id": "hk_2026_12_22",
+      "channelId": "hankyung_wallnow",
+      "date": "2026-12-22",
+      "weekdayKo": "화",
+      "displayDate": "12월 22일",
+      "videoTitle": "[김현석의 월나우-12월22일] 앤트로픽의 편입 첫날, 12% 급락하다 7% 회복...버리는 \"숏칠 때 다 됐다\"",
+      "videoUrl": "https://www.youtube.com/watch?v=trhgXq8BjEs",
+      "duration": "38:37",
+      "sentiment": "회원 전용 (제목만 기록)",
+      "sentimentType": "INFO",
+      "keywords": ["앤트로픽편입첫날", "마이클버리숏경고", "회원전용전환", "내일08시05분수집"],
+      "summaryPoints": [
+        "김현석의 월나우 라이브 방송은 매일 오전 07:00~08:00에 시작해 오전 09:00 이후 '회원 전용'으로 전환됩니다.",
+        "현재 시점에서는 오전 9시가 경과해 공개된 제목 메타데이터만 기록했으며, 유료 콘텐츠는 우회하지 않았습니다.",
+        "이미 활성화된 자동화 스케줄(화~토 오전 08:05 KST)을 통해 내일(12월 23일)부터는 무료 시청 구간에서 본문 자막까지 정상 수집됩니다. 우측 하단 '+' 버튼으로 직접 메모를 추가하실 수도 있습니다."
+      ],
+      "macroIndicators": [
+        { "name": "방송 상태", "actual": "오전 09:00 이후 회원 전용 전환", "impact": "무료 구간(화~토 07:45~08:45 KST) 자동 수집 예정" },
+        { "name": "제목 핵심 이슈", "actual": "앤트로픽 편입 첫날 12% 급락→7% 회복", "impact": "마이클 버리 '숏칠 때 다 됐다' 발언 등 단기 급등 경계감 반영" }
+      ],
+      "bullPoints": [
+        "앤트로픽이 장중 12% 급락을 딛고 7%대까지 빠르게 낙폭을 회복하며 강한 저가 매수세 확인"
+      ],
+      "bearPoints": [
+        "마이클 버리 등 비관론자의 숏 경고와 연말 급반등 이후 변동성 확대 경계"
+      ],
+      "guestHighlights": [
+        { "timestamp": "07:00~08:00 KST", "guest": "김현석 뉴욕특파원 (한경 글로벌마켓)", "summary": "내일(12/23) 오전 08:05 KST 자동 수집부터 전체 시황 요약이 채워집니다." }
+      ],
+      "checkpoints": [
+        "매일 화~토 오전 08:05 자동화 수집 결과를 확인하거나, 직접 시청한 핵심 내용을 '+' 버튼으로 추가하세요."
+      ],
+      "isMembersOnly": true
+    }
+  ]
+}
