@@ -4,7 +4,7 @@ on:
   schedule:
     # 화~토 오전 08:15 KST (월~금 23:15 UTC) — 한경 월나우 무료 구간 1차 수집 + 블룸버그 최신 본방송
     - cron: "15 23 * * 1-5"
-    # 화~토 오전 08:40 KST (월~금 23:40 UTC) — 라이브 종료/자막 생성이 늦었을 경우 2차 백업 수집 (오전 9시 유료 전환 전!)
+    # 화~토 오전 08:40 KST (월~금 23:40 UTC) — 라이브 종료/반영 지연 시 2차 백업 수집 (오전 9시 유료 전환 전!)
     - cron: "40 23 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -39,16 +39,20 @@ jobs:
       - name: Collect YouTube market briefings and update feed JSON
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
         run: |
           python collector.py
 
       - name: Commit and push updated trading brief feed
         run: |
+          mkdir -p reports/daily
           git config user.name "trading-brief-bot"
           git config user.email "trading-brief-bot@users.noreply.github.com"
-          git add docs/trading_brief_feed.json reports/
+          git add docs/trading_brief_feed.json
+          if [ -d reports ]; then
+            git add reports/
+          fi
           if git diff --cached --quiet; then
             echo "변경된 시황 보고서가 없습니다."
           else
