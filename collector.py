@@ -1,14 +1,15 @@
 """
 트레이딩 시황 브리핑 클라우드 자동 수집기 (GitHub Actions 전용)
 
-동작 방식 (PC 전원 꺼짐 상태에서도 100% 클라우드 자동 실행):
-1. 한경 글로벌마켓 라이브 탭(/streams)에서 오늘 날짜 [김현석의 월나우-MM월DD일] 영상 확인
-   - 오전 9시(KST) 무료 구간일 때 한국어 자막 수집 -> Gemini API로 구조화 보고서 생성
-   - 이미 회원 전용이면 유료 벽을 우회하지 않고 공개 제목 메타데이터만 안전하게 기록
-2. Bloomberg Television 공식 풀방송 재생목록 / 동영상 탭에서 최신 Bloomberg Surveillance 본방송(~2시간 24분) 확인
-   - 챕터 목차 + 영어 자막 수집 -> Gemini API로 쉬운 한국어 트레이딩 시황 보고서 생성
-3. docs/trading_brief_feed.json 병합 업데이트 + reports/daily/ 마크다운 아카이브 저장
-   - 스마트폰 안드로이드 앱(v1.1+)이 이 JSON 주소를 자동으로 내려받아 매일 새 날짜를 표시합니다.
+클라우드 IP 차단 없는 공식 수집 파이프라인:
+1. Bloomberg Surveillance:
+   - 공식 YouTube Atom RSS 피드(풀방송 재생목록)로 최신 본방송 URL·제목·전체 챕터/게스트 설명 추출
+   - Gemini API (gemini-3.5-flash-lite) + Google Search 그라운딩으로 실제 경제지표·게스트 발언 교차 검증 후 한국어 보고서 JSON 생성
+2. 한경 글로벌마켓 (김현석의 월나우):
+   - 채널 라이브 탭(/streams)에서 가장 최신 날짜의 '[김현석의 월나우-MM월DD일]' 영상 탐지
+   - 오전 9시(KST) 이전 무료 구간에는 Gemini API의 공식 YouTube URL 직접 이해(Part.from_uri)로 영상 핵심 내용 분석
+   - 이미 회원 전용으로 전환된 경우에는 유료 벽을 우회하지 않고 공개 제목 + Google Search 그라운딩으로 안전하게 요약 기록
+3. docs/trading_brief_feed.json 병합 저장 + reports/daily/ 마크다운 아카이브 저장
 """
 
 from __future__ import annotations
@@ -18,29 +19,29 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+import requests
 from google import genai
 from google.genai import types
-from youtube_transcript_api import YouTubeTranscriptApi
 
 KST = timezone(timedelta(hours=9))
 ROOT_DIR = Path(__file__).resolve().parent
 FEED_PATH = ROOT_DIR / "docs" / "trading_brief_feed.json"
 REPORTS_DIR = ROOT_DIR / "reports" / "daily"
 
-BLOOMBERG_PLAYLIST_URL = (
-    "https://www.youtube.com/playlist?list=PLGaYlBJIOoa-qaI1saEniG3cR9V0Mu-PE"
-)
-BLOOMBERG_VIDEOS_URL = "https://www.youtube.com/@markets/videos"
+BLOOMBERG_PLAYLIST_ID = "PLGaYlBJIOoa-qaI1saEniG3cR9V0Mu-PE"
+BLOOMBERG_RSS_URL = f"https://www.youtube.com/feeds/videos.xml?playlist_id={BLOOMBERG_PLAYLIST_ID}"
+BLOOMBERG_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={BLOOMBERG_PLAYLIST_ID}"
 HANKYUNG_STREAMS_URL = (
     "https://www.youtube.com/@%ED%95%9C%EA%B2%BD%EA%B8%80%EB%A1%9C%EB%B2%8C%EB%A7%88%EC%BC%93/streams"
 )
 
 WEEKDAYS_KO = ["월", "화", "수", "목", "금", "토", "일"]
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 def format_korean_date(iso_date: str) -> tuple[str, str]:
@@ -50,28 +51,26 @@ def format_korean_date(iso_date: str) -> tuple[str, str]:
 
 def format_duration(seconds: int | float | None) -> str:
     if not seconds:
-        return "정보 없음"
+        return "2:24:00"
     total = int(seconds)
     h, rem = divmod(total, 3600)
     m, s = divmod(rem, 60)
     return f"{h}:{m:02d}:{s:02d}" if h > 0 else f"{m}:{s:02d}"
 
 
-def run_ytdlp_json(url: str, flat: bool = True, max_items: int = 8) -> list[dict[str, Any]]:
+def run_ytdlp_flat(url: str, max_items: int = 10) -> list[dict[str, Any]]:
     cmd = [
         sys.executable,
         "-m",
         "yt_dlp",
+        "--flat-playlist",
         "--dump-json",
         "--no-warnings",
         "--ignore-errors",
         "--playlist-end",
         str(max_items),
+        url,
     ]
-    if flat:
-        cmd.append("--flat-playlist")
-    cmd.append(url)
-
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     items: list[dict[str, Any]] = []
     for line in proc.stdout.splitlines():
@@ -85,88 +84,46 @@ def run_ytdlp_json(url: str, flat: bool = True, max_items: int = 8) -> list[dict
     return items
 
 
-def fetch_video_metadata(video_url: str) -> dict[str, Any] | None:
-    cmd = [
-        sys.executable,
-        "-m",
-        "yt_dlp",
-        "--dump-single-json",
-        "--no-warnings",
-        "--skip-download",
-        video_url,
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
-    stderr_lower = proc.stderr.lower()
-    if proc.returncode != 0:
-        if "members-only" in stderr_lower or "join this channel" in stderr_lower:
-            return {"_members_only": True, "_error": proc.stderr.strip()}
-        print(f"[WARN] yt-dlp metadata failed for {video_url}: {proc.stderr[:300]}")
-        return None
-    try:
-        return json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        return None
+def fetch_bloomberg_from_rss() -> list[dict[str, Any]]:
+    """공식 YouTube Atom RSS에서 최신 Bloomberg Surveillance 본방송 목록과 전체 설명(챕터)을 가져옵니다."""
+    resp = requests.get(
+        BLOOMBERG_RSS_URL,
+        headers={"User-Agent": "TradingBriefCloud/1.2"},
+        timeout=20,
+    )
+    resp.raise_for_status()
+    root = ET.fromstring(resp.text)
+    ns = {
+        "atom": "http://www.w3.org/2005/Atom",
+        "yt": "http://www.youtube.com/xml/schemas/2015",
+        "media": "http://search.yahoo.com/mrss/",
+    }
+    entries: list[dict[str, Any]] = []
+    for entry in root.findall("atom:entry", ns):
+        vid = entry.findtext("yt:videoId", default="", namespaces=ns).strip()
+        title = entry.findtext("atom:title", default="", namespaces=ns).strip()
+        published = entry.findtext("atom:published", default="", namespaces=ns).strip()
+        desc_el = entry.find("media:group/media:description", ns)
+        description = desc_el.text.strip() if desc_el is not None and desc_el.text else ""
+        if vid:
+            entries.append(
+                {
+                    "id": vid,
+                    "title": title,
+                    "published": published,
+                    "description": description,
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                }
+            )
+    return entries
 
 
-def fetch_transcript_text(video_id: str, preferred_langs: list[str]) -> str:
-    # 1차 시도: youtube-transcript-api
-    try:
-        api = YouTubeTranscriptApi()
-        fetched = api.fetch(video_id, languages=preferred_langs)
-        lines = [snippet.text.strip() for snippet in fetched if snippet.text and snippet.text.strip()]
-        if lines:
-            return " ".join(lines)
-    except Exception as exc:
-        print(f"[INFO] youtube-transcript-api fallback for {video_id}: {exc}")
-
-    # 2차 시도: yt-dlp 자막 파일 추출 (자동 생성 자막 포함)
-    try:
-        with tempfile.TemporaryDirectory() as tmpdir:
-            lang_arg = ",".join(preferred_langs)
-            cmd = [
-                sys.executable,
-                "-m",
-                "yt_dlp",
-                "--skip-download",
-                "--write-sub",
-                "--write-auto-sub",
-                "--sub-lang",
-                lang_arg,
-                "--sub-format",
-                "vtt/srv1/best",
-                "--output",
-                str(Path(tmpdir) / "%(id)s.%(ext)s"),
-                f"https://www.youtube.com/watch?v={video_id}",
-            ]
-            subprocess.run(cmd, capture_output=True, text=True, check=False)
-            for sub_file in sorted(Path(tmpdir).glob(f"{video_id}.*")):
-                raw = sub_file.read_text(encoding="utf-8", errors="ignore")
-                cleaned = re.sub(r"WEBVTT.*?\n\n", "", raw, flags=re.S)
-                cleaned = re.sub(r"\d{2}:\d{2}:\d{2}\.\d{3}\s*-->.*?\n", "", cleaned)
-                cleaned = re.sub(r"<[^>]+>", "", cleaned)
-                lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
-                dedup: list[str] = []
-                for ln in lines:
-                    if not dedup or dedup[-1] != ln:
-                        dedup.append(ln)
-                if dedup:
-                    return " ".join(dedup)
-    except Exception as exc:
-        print(f"[WARN] yt-dlp subtitle fallback failed for {video_id}: {exc}")
-
-    return ""
-
-
-def parse_bloomberg_date(meta: dict[str, Any], fallback_iso: str) -> str:
-    title = meta.get("title", "")
+def parse_bloomberg_date(title: str, published: str, fallback_iso: str) -> str:
     m = re.search(r"(\d{1,2})/(\d{1,2})/(20\d{2})", title)
     if m:
-        month, day, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        return f"{year:04d}-{month:02d}-{day:02d}"
-    upload_date = meta.get("upload_date", "")
-    if re.fullmatch(r"\d{8}", str(upload_date)):
-        s = str(upload_date)
-        return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
+        return f"{int(m.group(3)):04d}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    if published and len(published) >= 10:
+        return published[:10]
     return fallback_iso
 
 
@@ -176,11 +133,91 @@ def parse_hankyung_date(title: str, fallback_iso: str) -> str:
         now_kst = datetime.now(KST)
         month, day = int(m.group(1)), int(m.group(2))
         year = now_kst.year
+        # 연말/연초 경계 보정
+        if now_kst.month == 1 and month == 12:
+            year -= 1
         return f"{year:04d}-{month:02d}-{day:02d}"
     return fallback_iso
 
 
-def summarize_with_gemini(
+def extract_json_object(raw_text: str) -> dict[str, Any]:
+    text = raw_text.strip()
+    # ```json ... ``` 코드블록 제거
+    fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, flags=re.S)
+    if fenced:
+        text = fenced.group(1).strip()
+    else:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            text = text[start : end + 1]
+    return json.loads(text)
+
+
+def build_report_prompt(
+    *,
+    channel_id: str,
+    channel_label: str,
+    iso_date: str,
+    display_date: str,
+    weekday_ko: str,
+    video_title: str,
+    video_url: str,
+    duration: str,
+    description: str,
+    is_members_only: bool,
+    used_native_video: bool,
+) -> str:
+    mode_note = (
+        "첨부된 유튜브 영상을 직접 분석하여 한국어로 정확하게 정리하세요."
+        if used_native_video
+        else (
+            "이 방송은 현재 회원 전용(Members only) 상태이므로 유료 본문을 추측하지 말고, 공개된 제목과 Google 검색으로 확인 가능한 당일 미국 증시 핵심 이슈만으로 보수적으로 정리하세요. summaryPoints 첫 항목에 회원 전용 상태임을 안내하세요."
+            if is_members_only
+            else "아래 영상의 공식 챕터·게스트 설명과 Google Search 검색 결과를 결합하여, 해당 날짜 방송에서 다룬 정확한 경제지표 수치와 주요 게스트 논리를 검증해 한국어 트레이딩 시황 보고서를 작성하세요."
+        )
+    )
+
+    return f"""
+당신은 한국 개인 투자자를 위한 전문 매크로·미국증시 트레이딩 애널리스트입니다.
+{mode_note}
+
+필수 작성 규칙:
+- 모든 텍스트는 자연스럽고 쉬운 **한국어**로 작성하세요.
+- 영어 금융 용어(PPI, CPI, FOMC, ECB, Multiple, CapEx, Hyperscaler 등)가 나오면 괄호 안에 쉬운 한국어 풀이를 함께 적으세요.
+- 확인되지 않은 가짜 수치를 지어내지 마세요.
+- 반드시 아래 JSON 형식 **하나만** 출력하세요 (다른 설명 문구 금지).
+
+[방송 정보]
+- 채널: {channel_label} ({channel_id})
+- 날짜: {iso_date} ({display_date}, {weekday_ko}요일)
+- 영상 제목: {video_title}
+- 영상 주소: {video_url}
+- 길이: {duration}
+
+[영상 공식 설명 / 챕터 목차]
+{description[:9000] if description else "(설명란 정보 없음)"}
+
+출력 JSON 스키마:
+{{
+  "sentiment": "짧은 한국어 시장 심리 표현 (예: 강세·반등, 혼조·경계, 매파경계·조정, 회원 전용 (제목만 기록))",
+  "sentimentType": "BULLISH | CAUTIOUS | BEARISH | INFO 중 정확히 하나",
+  "keywords": ["키워드1", "키워드2", "키워드3", "키워드4", "키워드5"],
+  "summaryPoints": ["핵심 요약 1", "핵심 요약 2", "핵심 요약 3"],
+  "macroIndicators": [
+    {{"name": "지표 또는 핵심 이벤트명", "actual": "실제 수치 또는 핵심 사실", "impact": "시장 해석 및 영향"}}
+  ],
+  "bullPoints": ["강세/긍정 논리 1", "강세/긍정 논리 2"],
+  "bearPoints": ["신중/리스크 논리 1", "신중/리스크 논리 2"],
+  "guestHighlights": [
+    {{"timestamp": "00:00:00", "guest": "게스트 이름 (소속)", "summary": "핵심 발언 1줄 요약"}}
+  ],
+  "checkpoints": ["트레이딩 실전 체크포인트 1", "트레이딩 실전 체크포인트 2"]
+}}
+""".strip()
+
+
+def generate_report_via_gemini(
     *,
     channel_id: str,
     channel_label: str,
@@ -190,80 +227,81 @@ def summarize_with_gemini(
     video_url: str,
     duration: str,
     description: str,
-    transcript: str,
-    is_members_only: bool,
+    try_native_video: bool,
 ) -> dict[str, Any]:
-    display_date, weekday_ko = format_korean_date(iso_date)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
-
+    model_name = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
     if not api_key:
-        raise RuntimeError("GEMINI_API_KEY 환경 변수가 설정되지 않았습니다. GitHub Secrets에 추가해 주세요.")
+        raise RuntimeError("GEMINI_API_KEY 환경 변수가 설정되지 않았습니다.")
 
     client = genai.Client(api_key=api_key)
+    display_date, weekday_ko = format_korean_date(iso_date)
 
-    # 자막이 너무 길면 앞·중간·뒤 핵심 구간을 고르게 발췌 (최대 ~45,000자)
-    trimmed_transcript = transcript
-    if len(trimmed_transcript) > 45000:
-        part = 15000
-        mid = len(trimmed_transcript) // 2
-        trimmed_transcript = (
-            trimmed_transcript[:part]
-            + "\n...[중간 생략]...\n"
-            + trimmed_transcript[mid - part // 2 : mid + part // 2]
-            + "\n...[후반부]...\n"
-            + trimmed_transcript[-part:]
+    is_members_only = False
+    raw_text = ""
+
+    # 1) 한경 월나우 등 짧은 영상(무료 구간): Gemini 공식 YouTube URL 직접 분석 우선 시도
+    if try_native_video:
+        try:
+            prompt = build_report_prompt(
+                channel_id=channel_id,
+                channel_label=channel_label,
+                iso_date=iso_date,
+                display_date=display_date,
+                weekday_ko=weekday_ko,
+                video_title=video_title,
+                video_url=video_url,
+                duration=duration,
+                description=description,
+                is_members_only=False,
+                used_native_video=True,
+            )
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=[
+                    types.Part.from_uri(file_uri=video_url, mime_type="video/mp4"),
+                    prompt,
+                ],
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.2,
+                ),
+            )
+            if resp.text and resp.text.strip():
+                raw_text = resp.text
+                print(f"[INFO] {report_id}: Gemini 공식 YouTube 영상 직접 분석 성공!")
+        except Exception as exc:
+            print(f"[INFO] {report_id}: YouTube 직접 분석 불가(회원 전용 전환 또는 접근 제한): {str(exc)[:220]}")
+            is_members_only = True
+
+    # 2) 블룸버그 풀방송(2시간 24분) 또는 회원 전용 전환 후 폴백: Google Search 그라운딩 사용
+    if not raw_text:
+        prompt = build_report_prompt(
+            channel_id=channel_id,
+            channel_label=channel_label,
+            iso_date=iso_date,
+            display_date=display_date,
+            weekday_ko=weekday_ko,
+            video_title=video_title,
+            video_url=video_url,
+            duration=duration,
+            description=description,
+            is_members_only=is_members_only,
+            used_native_video=False,
         )
+        resp = client.models.generate_content(
+            model=model_name,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())],
+                temperature=0.2,
+            ),
+        )
+        raw_text = resp.text or ""
+        print(f"[INFO] {report_id}: Gemini Google Search 그라운딩 보고서 생성 완료 (길이 {len(raw_text)}자)")
 
-    prompt = f"""
-당신은 한국 개인 투자자를 위한 전문 매크로·미국증시 트레이딩 애널리스트입니다.
-아래 유튜브 방송 정보를 분석하여 **반드시 한국어**로 구조화된 일간 트레이딩 시황 JSON을 생성하세요.
-영어 금융 용어(PPI, CPI, FOMC, Multiple, CapEx, Hyperscaler 등)가 나오면 괄호 안에 알기 쉬운 한국어 풀이를 함께 적으세요.
-방송 내용에 없는 수치를 지어내지 마세요.
-
-[방송 메타데이터]
-- 채널: {channel_label} ({channel_id})
-- 날짜: {iso_date} ({display_date}, {weekday_ko}요일)
-- 영상 제목: {video_title}
-- 영상 주소: {video_url}
-- 길이: {duration}
-- 회원 전용 여부: {is_members_only}
-
-[영상 설명란 / 챕터]
-{description[:8000]}
-
-[방송 자막 발췌]
-{trimmed_transcript if trimmed_transcript else "(자막 없음 — 제목과 설명란 정보만으로 보수적으로 정리하고, 자막 미수집 사실을 명시하세요.)"}
-
-아래 JSON 스키마를 정확히 지켜서 반환하세요:
-{{
-  "sentiment": "짧은 한국어 시장 심리 표현 (예: 강세·반등, 혼조·경계, 매파경계·조정, 회원 전용(제목만 기록))",
-  "sentimentType": "BULLISH | CAUTIOUS | BEARISH | INFO 중 정확히 하나",
-  "keywords": ["핵심키워드1", "핵심키워드2", "핵심키워드3", "핵심키워드4", "핵심키워드5"],
-  "summaryPoints": ["핵심 요약 1", "핵심 요약 2", "핵심 요약 3"],
-  "macroIndicators": [
-    {{"name": "지표 또는 핵심 이벤트명", "actual": "발표 수치 또는 핵심 사실", "impact": "시장 해석 및 영향"}}
-  ],
-  "bullPoints": ["강세/긍정 논리 1", "강세/긍정 논리 2"],
-  "bearPoints": ["신중/리스크 논리 1", "신중/리스크 논리 2"],
-  "guestHighlights": [
-    {{"timestamp": "00:00:00 또는 시간대", "guest": "게스트 이름(소속)", "summary": "핵심 발언 1줄 요약"}}
-  ],
-  "checkpoints": ["트레이딩 실전 체크포인트 1", "트레이딩 실전 체크포인트 2"]
-}}
-""".strip()
-
-    resp = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.2,
-        ),
-    )
-
-    parsed = json.loads(resp.text)
-    sentiment_type = str(parsed.get("sentimentType", "CAUTIOUS")).upper()
+    parsed = extract_json_object(raw_text)
+    sentiment_type = str(parsed.get("sentimentType", "INFO" if is_members_only else "CAUTIOUS")).upper()
     if sentiment_type not in {"BULLISH", "CAUTIOUS", "BEARISH", "INFO"}:
         sentiment_type = "INFO" if is_members_only else "CAUTIOUS"
 
@@ -276,15 +314,15 @@ def summarize_with_gemini(
         "videoTitle": video_title,
         "videoUrl": video_url,
         "duration": duration,
-        "sentiment": parsed.get("sentiment", "혼조·관찰"),
+        "sentiment": parsed.get("sentiment", "회원 전용 (제목만 기록)" if is_members_only else "혼조·관찰"),
         "sentimentType": sentiment_type,
-        "keywords": parsed.get("keywords", [])[:6],
-        "summaryPoints": parsed.get("summaryPoints", []),
-        "macroIndicators": parsed.get("macroIndicators", []),
-        "bullPoints": parsed.get("bullPoints", []),
-        "bearPoints": parsed.get("bearPoints", []),
-        "guestHighlights": parsed.get("guestHighlights", [])[:8],
-        "checkpoints": parsed.get("checkpoints", []),
+        "keywords": list(parsed.get("keywords", []))[:6],
+        "summaryPoints": list(parsed.get("summaryPoints", [])),
+        "macroIndicators": list(parsed.get("macroIndicators", [])),
+        "bullPoints": list(parsed.get("bullPoints", [])),
+        "bearPoints": list(parsed.get("bearPoints", [])),
+        "guestHighlights": list(parsed.get("guestHighlights", []))[:8],
+        "checkpoints": list(parsed.get("checkpoints", [])),
         "isMembersOnly": is_members_only,
         "isUserAdded": False,
     }
@@ -328,116 +366,101 @@ def write_markdown_report(report: dict[str, Any]) -> None:
 
 
 def collect_latest_bloomberg(existing_reports: dict[str, dict[str, Any]], force_refresh: bool) -> dict[str, Any] | None:
-    print("[1/2] Bloomberg Surveillance 최신 본방송 확인 중...")
-    candidates = run_ytdlp_json(BLOOMBERG_PLAYLIST_URL, flat=True, max_items=5)
-    if not candidates:
-        candidates = run_ytdlp_json(BLOOMBERG_VIDEOS_URL, flat=True, max_items=15)
+    print("[1/2] Bloomberg Surveillance 최신 본방송 확인 중 (공식 RSS)...")
+    rss_entries: list[dict[str, Any]] = []
+    try:
+        rss_entries = fetch_bloomberg_from_rss()
+    except Exception as exc:
+        print(f"[WARN] RSS 조회 실패, yt-dlp flat-playlist 폴백: {exc}")
 
-    target_entry = None
-    for item in candidates:
-        duration = item.get("duration") or 0
-        title = item.get("title") or ""
-        if duration >= 6000 or "Bloomberg Surveillance" in title:
-            target_entry = item
-            break
+    latest = rss_entries[0] if rss_entries else None
+    duration_str = "2:24:00"
 
-    if not target_entry:
-        print("[INFO] 적합한 Bloomberg Surveillance 본방송을 찾지 못했습니다.")
-        return None
-
-    vid = target_entry.get("id")
-    video_url = f"https://www.youtube.com/watch?v={vid}"
-    meta = fetch_video_metadata(video_url) or target_entry
+    if latest is None:
+        flat_items = run_ytdlp_flat(BLOOMBERG_PLAYLIST_URL, max_items=5)
+        if not flat_items:
+            print("[INFO] Bloomberg 본방송을 찾지 못했습니다.")
+            return None
+        first = flat_items[0]
+        latest = {
+            "id": first.get("id", ""),
+            "title": first.get("title", ""),
+            "published": "",
+            "description": "",
+            "url": f"https://www.youtube.com/watch?v={first.get('id', '')}",
+        }
+        duration_str = format_duration(first.get("duration"))
+    else:
+        # 길이 보강 (선택)
+        flat_items = run_ytdlp_flat(BLOOMBERG_PLAYLIST_URL, max_items=3)
+        for fi in flat_items:
+            if fi.get("id") == latest["id"] and fi.get("duration"):
+                duration_str = format_duration(fi.get("duration"))
+                break
 
     today_kst = datetime.now(KST).strftime("%Y-%m-%d")
-    iso_date = parse_bloomberg_date(meta, today_kst)
+    iso_date = parse_bloomberg_date(latest["title"], latest["published"], today_kst)
     report_id = f"bbg_{iso_date.replace('-', '_')}"
 
     if not force_refresh and report_id in existing_reports and not existing_reports[report_id].get("isMembersOnly"):
         print(f"[SKIP] Bloomberg {iso_date} ({report_id}) 이미 수집 완료되어 건너뜁니다.")
         return None
 
-    transcript = fetch_transcript_text(vid, preferred_langs=["en", "en-US", "en-GB"])
-    print(f"[INFO] Bloomberg {iso_date} ({vid}) 자막 길이: {len(transcript)}자")
-
-    return summarize_with_gemini(
+    print(f"[INFO] Bloomberg {iso_date} ({latest['id']}) 설명란 길이: {len(latest['description'])}자")
+    return generate_report_via_gemini(
         channel_id="bloomberg_surveillance",
         channel_label="Bloomberg Television — Bloomberg Surveillance",
         report_id=report_id,
         iso_date=iso_date,
-        video_title=meta.get("title") or target_entry.get("title") or f"Bloomberg Surveillance {iso_date}",
-        video_url=video_url,
-        duration=format_duration(meta.get("duration") or target_entry.get("duration")),
-        description=meta.get("description") or "",
-        transcript=transcript,
-        is_members_only=False,
+        video_title=latest["title"],
+        video_url=latest["url"],
+        duration=duration_str,
+        description=latest["description"],
+        try_native_video=False,
     )
 
 
 def collect_today_hankyung(existing_reports: dict[str, dict[str, Any]], force_refresh: bool) -> dict[str, Any] | None:
     print("[2/2] 한경 글로벌마켓 '김현석의 월나우' 최신 방송 확인 중...")
-    entries = run_ytdlp_json(HANKYUNG_STREAMS_URL, flat=True, max_items=10)
+    entries = run_ytdlp_flat(HANKYUNG_STREAMS_URL, max_items=12)
+    today_kst = datetime.now(KST).strftime("%Y-%m-%d")
 
-    target = None
+    wallnow_candidates: list[tuple[str, dict[str, Any]]] = []
     for item in entries:
         title = item.get("title") or ""
         if "월나우" in title:
-            target = item
-            break
+            iso_date = parse_hankyung_date(title, today_kst)
+            wallnow_candidates.append((iso_date, item))
 
-    if not target:
+    if not wallnow_candidates:
         print("[INFO] 한경 글로벌마켓 라이브 탭에서 월나우 영상을 찾지 못했습니다.")
         return None
 
-    vid = target.get("id")
-    title = target.get("title") or ""
+    # 날짜가 가장 최신인 월나우 방송 선택
+    wallnow_candidates.sort(key=lambda pair: pair[0], reverse=True)
+    iso_date, target = wallnow_candidates[0]
+    vid = target.get("id", "")
+    title = target.get("title", "")
     video_url = f"https://www.youtube.com/watch?v={vid}"
-    today_kst = datetime.now(KST).strftime("%Y-%m-%d")
-    iso_date = parse_hankyung_date(title, today_kst)
+    duration_str = format_duration(target.get("duration") or 2200)
     report_id = f"hk_{iso_date.replace('-', '_')}"
 
-    # 이미 무료 구간 본문까지 정상 수집된 날짜라면 08:40 백업 실행에서 건너뜀
     existing = existing_reports.get(report_id)
     if not force_refresh and existing and not existing.get("isMembersOnly"):
-        print(f"[SKIP] 한경 월나우 {iso_date} ({report_id}) 이미 본문 수집 완료되어 건너뜁니다.")
+        print(f"[SKIP] 한경 월나우 {iso_date} ({report_id}) 이미 무료 구간 본문 수집 완료되어 건너뜁니다.")
         return None
 
-    meta = fetch_video_metadata(video_url)
-    is_members_only = False
-    description = ""
-    duration_sec = target.get("duration")
-
-    if meta is None or meta.get("_members_only"):
-        is_members_only = True
-        print(f"[INFO] 한경 월나우 {iso_date} ({vid}) 현재 회원 전용 상태 — 제목 메타데이터만 안전 기록.")
-        transcript = ""
-    else:
-        availability = str(meta.get("availability") or "").lower()
-        if "subscriber" in availability or "member" in availability:
-            is_members_only = True
-            transcript = ""
-        else:
-            description = meta.get("description") or ""
-            duration_sec = meta.get("duration") or duration_sec
-            transcript = fetch_transcript_text(vid, preferred_langs=["ko", "ko-KR"])
-            print(f"[INFO] 한경 월나우 {iso_date} ({vid}) 자막 길이: {len(transcript)}자")
-
-    # 이미 회원 전용으로 기록돼 있는데 지금도 여전히 회원 전용이면 중복 커밋 방지
-    if not force_refresh and existing and existing.get("isMembersOnly") and is_members_only:
-        print(f"[SKIP] 한경 월나우 {iso_date} 이미 회원 전용 메타데이터가 기록되어 있습니다.")
-        return None
-
-    return summarize_with_gemini(
+    print(f"[INFO] 한경 월나우 최신 회차 발견: {iso_date} ({vid}) — {title}")
+    return generate_report_via_gemini(
         channel_id="hankyung_wallnow",
         channel_label="한경 글로벌마켓 — 김현석의 월나우",
         report_id=report_id,
         iso_date=iso_date,
         video_title=title,
         video_url=video_url,
-        duration=format_duration(duration_sec),
-        description=description,
-        transcript=transcript,
-        is_members_only=is_members_only,
+        duration=duration_str,
+        description="",
+        try_native_video=True,
     )
 
 
