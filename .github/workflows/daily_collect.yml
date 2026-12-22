@@ -1,0 +1,58 @@
+name: Daily Trading Brief Cloud Collector
+
+on:
+  schedule:
+    # 화~토 오전 08:15 KST (월~금 23:15 UTC) — 한경 월나우 무료 구간 1차 수집 + 블룸버그 최신 본방송
+    - cron: "15 23 * * 1-5"
+    # 화~토 오전 08:40 KST (월~금 23:40 UTC) — 라이브 종료/자막 생성이 늦었을 경우 2차 백업 수집 (오전 9시 유료 전환 전!)
+    - cron: "40 23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "이미 수집된 오늘 날짜가 있어도 강제로 다시 수집할지 여부 (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Collect YouTube market briefings and update feed JSON
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
+        run: |
+          python collector.py
+
+      - name: Commit and push updated trading brief feed
+        run: |
+          git config user.name "trading-brief-bot"
+          git config user.email "trading-brief-bot@users.noreply.github.com"
+          git add docs/trading_brief_feed.json reports/
+          if git diff --cached --quiet; then
+            echo "변경된 시황 보고서가 없습니다."
+          else
+            TODAY_KST=$(TZ=Asia/Seoul date +"%Y-%m-%d %H:%M KST")
+            git commit -m "chore(brief): 자동 시황 수집 업데이트 (${TODAY_KST})"
+            git push
+          fi
