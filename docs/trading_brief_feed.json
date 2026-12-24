@@ -23,6 +23,93 @@
   ],
   "reports": [
     {
+      "id": "bbg_2026_12_24",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-24",
+      "weekdayKo": "목",
+      "displayDate": "12월 24일",
+      "videoTitle": "Stocks edge higher following US-China trade truce extension",
+      "videoUrl": "https://www.youtube.com/watch?v=gv04_aSCzGs",
+      "duration": "2:24:15",
+      "sentiment": "자동수집 (챕터 목차)",
+      "sentimentType": "INFO",
+      "keywords": [
+        "자동수집",
+        "공식챕터",
+        "12월24일"
+      ],
+      "summaryPoints": [
+        "원본 영상 'Stocks edge higher following US-China trade truce extension'의 공식 메타데이터 및 챕터(15개)를 자동 수집했습니다.",
+        "무료 AI API 키(GROQ_API_KEY 또는 GEMINI_API_KEY 할당량)가 준비되면 AI 한국어 요약이 자동으로 채워집니다."
+      ],
+      "macroIndicators": [
+        {
+          "name": "방송 핵심 헤드라인",
+          "actual": "Stocks edge higher following US-China trade truce extension",
+          "impact": "상단 '유튜브 원본 영상 바로 보기' 버튼에서 전체 방송을 확인하세요."
+        }
+      ],
+      "bullPoints": [],
+      "bearPoints": [],
+      "guestHighlights": [
+        {
+          "timestamp": "00:00:00",
+          "guest": "Bloomberg Surveillance",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "00:04:55",
+          "guest": "Cameron Dawson, NewEdge Wealth CIO, on 2027 Market Risks",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "00:15:41",
+          "guest": "Kelly Ann Shaw, Former Senior White House Trade Adviser, on US-China Relations",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "00:24:36",
+          "guest": "Market Movers, Bitcoin and Holiday Travel",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "00:30:45",
+          "guest": "Pete Nordstrom, Nordstrom Co-CEO, on Retail Growth",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "00:42:14",
+          "guest": "Sucharita Kodali, Forrester VP and Principal Analyst, on Consumer Spending",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "00:52:13",
+          "guest": "Dan Skelly, Morgan Stanley Wealth Management Head of Market Research and Strategy, on AI Stocks",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "01:06:35",
+          "guest": "Anjana Rajan, Atalanta CEO and Former White House Cybersecurity Official, on AI Security",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "01:19:14",
+          "guest": "Jane Fraser, Citigroup CEO, on AI and Banking",
+          "summary": "공식 방송 챕터"
+        },
+        {
+          "timestamp": "01:30:08",
+          "guest": "Stew Leonard Jr., Stew Leonard’s CEO, on Food Prices",
+          "summary": "공식 방송 챕터"
+        }
+      ],
+      "checkpoints": [
+        "GitHub Secrets에 무료 GROQ_API_KEY를 등록하면 카드 등록 없이 AI 한국어 요약이 자동 활성화됩니다."
+      ],
+      "isMembersOnly": false,
+      "isUserAdded": false
+    },
+    {
       "id": "hk_2026_12_23",
       "channelId": "hankyung_wallnow",
       "date": "2026-12-23",
