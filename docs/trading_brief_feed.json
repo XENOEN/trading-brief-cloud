@@ -31,80 +31,80 @@
       "videoTitle": "Stocks edge higher following US-China trade truce extension",
       "videoUrl": "https://www.youtube.com/watch?v=gv04_aSCzGs",
       "duration": "2:24:15",
-      "sentiment": "자동수집 (챕터 목차)",
-      "sentimentType": "INFO",
+      "sentiment": "미·중 무역 휴전 연장 속 완만한 주가 상승·반등",
+      "sentimentType": "BULLISH",
       "keywords": [
-        "자동수집",
-        "공식챕터",
-        "12월24일"
+        "미·중 무역 휴전 연장",
+        "인공지능(AI) 투자 및 보안",
+        "2027년 시장 리스크 및 실적",
+        "소비자 지출 및 식품 가격",
+        "연방준비제도(Fed) 금리 전망"
       ],
       "summaryPoints": [
-        "원본 영상 'Stocks edge higher following US-China trade truce extension'의 공식 메타데이터 및 챕터(15개)를 자동 수집했습니다.",
-        "무료 AI API 키(GROQ_API_KEY 또는 GEMINI_API_KEY 할당량)가 준비되면 AI 한국어 요약이 자동으로 채워집니다."
+        "미국과 중국의 무역 휴전 연장 소식에 힘입어 주식시장이 상승세를 기록했습니다.",
+        "뉴에이지 웰스(NewEdge Wealth)와 모간스탠리(Morgan Stanley) 등 월가 전문가들이 인공지능(AI) 주식, 2027년 시장 리스크 및 실적 전망을 집중 진단했습니다.",
+        "연말 소비 트렌드, 소매 성장, 그리고 연방준비제도(Fed, 미국 중앙은행)의 금리 경로와 지역 은행의 건전성 문제가 함께 다뤄졌습니다."
       ],
       "macroIndicators": [
         {
-          "name": "방송 핵심 헤드라인",
-          "actual": "Stocks edge higher following US-China trade truce extension",
-          "impact": "상단 '유튜브 원본 영상 바로 보기' 버튼에서 전체 방송을 확인하세요."
-        }
-      ],
-      "bullPoints": [],
-      "bearPoints": [],
-      "guestHighlights": [
-        {
-          "timestamp": "00:00:00",
-          "guest": "Bloomberg Surveillance",
-          "summary": "공식 방송 챕터"
+          "name": "미·중 무역 휴전 연장",
+          "actual": "미·중 무역 휴전 연장 합의에 따라 뉴욕증시가 상승 마감함",
+          "impact": "글로벌 공급망 불확실성 완화 및 투자 심리 개선 효과 분석"
         },
         {
+          "name": "연방준비제도(Fed) 금리 전망",
+          "actual": "지역 은행 현황과 연계한 통화정책 경로 점검",
+          "impact": "향후 유동성 및 차입 비용 변화에 따른 금융주 및 시장 전반의 변동성 주시"
+        }
+      ],
+      "bullPoints": [
+        "미·중 무역 휴전 연장으로 인한 지정학적·무역 갈등 우려 일시적 완화",
+        "AI 인프라 및 기술 관련 기업들의 지속적인 투자와 실적 기대감 유지"
+      ],
+      "bearPoints": [
+        "2027년 시장 리스크 및 실적 전망에 대한 경계감 상존",
+        "겨울 폭풍에 따른 연휴 기간 여행 및 소비 활동 차질 우려"
+      ],
+      "guestHighlights": [
+        {
           "timestamp": "00:04:55",
-          "guest": "Cameron Dawson, NewEdge Wealth CIO, on 2027 Market Risks",
-          "summary": "공식 방송 챕터"
+          "guest": "카메론 도슨 (Cameron Dawson, 뉴에이지 웰스 CIO)",
+          "summary": "2027년 시장 리스크와 투자 환경 전망 점검"
         },
         {
           "timestamp": "00:15:41",
-          "guest": "Kelly Ann Shaw, Former Senior White House Trade Adviser, on US-China Relations",
-          "summary": "공식 방송 챕터"
-        },
-        {
-          "timestamp": "00:24:36",
-          "guest": "Market Movers, Bitcoin and Holiday Travel",
-          "summary": "공식 방송 챕터"
+          "guest": "켈리 앤 쇼 (Kelly Ann Shaw, 전 백악관 무역 자문관)",
+          "summary": "미·중 관계와 무역 협상 연장의 의미 분석"
         },
         {
           "timestamp": "00:30:45",
-          "guest": "Pete Nordstrom, Nordstrom Co-CEO, on Retail Growth",
-          "summary": "공식 방송 챕터"
-        },
-        {
-          "timestamp": "00:42:14",
-          "guest": "Sucharita Kodali, Forrester VP and Principal Analyst, on Consumer Spending",
-          "summary": "공식 방송 챕터"
+          "guest": "피트 노드스트롬 (Pete Nordstrom, 노드스트롬 Co-CEO)",
+          "summary": "연말 소매 유통 부문의 성장과 소비 동향 진단"
         },
         {
           "timestamp": "00:52:13",
-          "guest": "Dan Skelly, Morgan Stanley Wealth Management Head of Market Research and Strategy, on AI Stocks",
-          "summary": "공식 방송 챕터"
-        },
-        {
-          "timestamp": "01:06:35",
-          "guest": "Anjana Rajan, Atalanta CEO and Former White House Cybersecurity Official, on AI Security",
-          "summary": "공식 방송 챕터"
+          "guest": "댄 스켈리 (Dan Skelly, 모간스탠리 웰스 엠파이어 시장 리서치 총괄)",
+          "summary": "AI 주식의 밸류에이션 및 투자 전략 논의"
         },
         {
           "timestamp": "01:19:14",
-          "guest": "Jane Fraser, Citigroup CEO, on AI and Banking",
-          "summary": "공식 방송 챕터"
+          "guest": "제인 프레이저 (Jane Fraser, 씨티그룹 CEO)",
+          "summary": "은행 섹터에서의 AI 활용과 금융 산업 전망"
         },
         {
-          "timestamp": "01:30:08",
-          "guest": "Stew Leonard Jr., Stew Leonard’s CEO, on Food Prices",
-          "summary": "공식 방송 챕터"
+          "timestamp": "02:04:30",
+          "guest": "니르 바 데아 (Nir Bar Dea, 브리지워터 어소시에이츠 CEO)",
+          "summary": "AI 시대의 거시경제 트렌드와 투자 철학 공유"
+        },
+        {
+          "timestamp": "02:13:59",
+          "guest": "아비게일 요더 (Abigail Yoder, JP모건 프라이빗뱅크 미국 주식 전략가)",
+          "summary": "2027년 미국 기업 실적 전망 및 주식시장 전략"
         }
       ],
       "checkpoints": [
-        "GitHub Secrets에 무료 GROQ_API_KEY를 등록하면 카드 등록 없이 AI 한국어 요약이 자동 활성화됩니다."
+        "미·중 무역 휴전 연장에 따른 반도체 및 수출 관련 대형주 흐름 모니터링",
+        "겨울 폭풍 등 기상 악화가 연말 소비 시즌 및 항공·여행 관련주에 미치는 단기 영향 점검"
       ],
       "isMembersOnly": false,
       "isUserAdded": false
@@ -121,52 +121,52 @@
       "sentiment": "혼조·경계",
       "sentimentType": "CAUTIOUS",
       "keywords": [
-        "칩 규제",
+        "칩 규제 (반도체 수출 통제)",
         "월가",
-        "7400",
-        "숨고르기",
-        "테퍼"
+        "7400선",
+        "숨고르기 (조정)",
+        "테퍼 (David Tepper)"
       ],
       "summaryPoints": [
-        "반도체(칩) 관련 규제 이슈에 대해 월가에서는 실행이 어렵다는 시각이 제기되었습니다.",
-        "주요 지수 7400선을 앞두고 상승 숨고르기 장세가 전개되었습니다.",
-        "테퍼(David Tepper)의 1929년식 대공황 우려 발언 등이 시장의 경계감을 자극했습니다."
+        "미국 증시가 7400선을 앞두고 숨고르기 장세를 보이고 있음.",
+        "반도체 칩 규제 이슈와 관련해 월가에서는 실현 가능성에 대한 회의적인 시각이 제기됨.",
+        "데이비드 테퍼(David Tepper) 투자자의 1929년 대공황 당시와 유사한 상황에 대한 우려가 언급됨."
       ],
       "macroIndicators": [
         {
-          "name": "칩 규제 이슈",
-          "actual": "반도체 칩 관련 규제에 대해 월가에서 '못 한다'는 회의적 시각 제기",
+          "name": "S&P 500 / 주요 지수 (7400선)",
+          "actual": "7400 지수를 앞두고 상단에서 숨고르기 국면 진입",
+          "impact": "단기 고점 저항선 돌파 여부와 추가 모멘텀 대기 필요"
+        },
+        {
+          "name": "반도체 칩 규제 이슈",
+          "actual": "정부의 고성능 칩 규제에 대해 월가에서 '제대로 시행하기 어렵다'는 평가 우세",
           "impact": "반도체 섹터의 규제 리스크 완화 기대감과 정책 불확실성 공존"
         },
         {
-          "name": "증시 지수 (7400선)",
-          "actual": "주요 지수 7400선 도달을 앞두고 숨고르기 양상 기록",
-          "impact": "단기 급등에 따른 차익실현 압력 및 저항선 돌파 여부 관전 필요"
-        },
-        {
-          "name": "테퍼의 발언",
-          "actual": "과거 대공황(1929년)을 연상시키는 우려 제기",
-          "impact": "거시경제 및 자산시장의 고평가 논란에 대한 경계 심리 확대"
+          "name": "테퍼(David Tepper)의 1929년 우려",
+          "actual": "과거 대공황 시기와 닮은 자산 가격 급등 및 밸류에이션(가치 평가) 부담 지적",
+          "impact": "증시 고평가 논란에 따른 투자 심리 경계감 자극"
         }
       ],
       "bullPoints": [
-        "반도체 칩 규제와 관련하여 월가에서 실현 가능성에 의문을 제기하며 규제 타격 우려를 일부 상쇄",
-        "강세장 속에서 7400선을 앞둔 자연스러운 숨고르기 및 매물 소화 과정 진행"
+        "반도체 관련 강력한 칩 규제가 현실적으로 집행되기 어렵다는 월가의 분석으로 관련 업종의 불확실성이 일부 해소될 가능성",
+        "지수 7400선 부근에서의 자연스러운 숨고르기는 건전한 조정을 거쳐 상승 추세를 지속하기 위한 에너지 비축 과정일 수 있음"
       ],
       "bearPoints": [
-        "주요 지수 7400선 저항선 앞에서 단기 상방 압력이 제한되며 숨고르기 장세 진입",
-        "테퍼의 1929년식 시장 우려 제기에 따른 투자 심리 위축 및 경계감 고조"
+        "유명 투자자 테퍼가 1929년식 역사적 거품 붕괴 가능성을 경고하며 시장 전반의 밸류에이션(가치 평가) 부담을 가중시킴",
+        "지수가 심리적 저항선인 7400선 앞에서 막히며 단기 차익 실현 매물이 출회될 리스크 존재"
       ],
       "guestHighlights": [
         {
           "timestamp": "00:00:00",
-          "guest": "김현석 (한경 글로벌마켓)",
-          "summary": "칩 규제에 대한 월가 반응, 7400선 앞둔 숨고르기 장세, 테퍼의 1929년 우려 분석"
+          "guest": "김현석 (한경 글로벌마켓 기자)",
+          "summary": "반도체 칩 규제에 대한 월가의 반응과 지수 7400선 앞 숨고르기, 테퍼의 1929년 우려 분석"
         }
       ],
       "checkpoints": [
-        "7400선 주요 저항선 부근에서의 지수 등락과 거래량 변화 주시",
-        "반도체 칩 규제 관련 실제 정책 뉴스와 월가의 추가 반응 모니터링"
+        "지수 7400선 돌파를 위한 거래량 동반 여부 및 대형 기술주의 수급 변화 주시",
+        "미국의 대중국 반도체 칩 규제 관련 후속 뉴스 및 정책 발표에 따른 섹터별 변동성 대비"
       ],
       "isMembersOnly": true,
       "isUserAdded": false
