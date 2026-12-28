@@ -23,6 +23,104 @@
   ],
   "reports": [
     {
+      "id": "hk_2026_12_29",
+      "channelId": "hankyung_wallnow",
+      "date": "2026-12-29",
+      "weekdayKo": "화",
+      "displayDate": "12월 29일",
+      "videoTitle": "[김현석의 월나우-12월29일] 쿠바 사태, 하루로 끝? 후반 회복세…0.2% 하락 | 메모리만 소외된 이유",
+      "videoUrl": "https://www.youtube.com/watch?v=7EChF4mo_sE",
+      "duration": "31:21",
+      "sentiment": "혼조·경계",
+      "sentimentType": "CAUTIOUS",
+      "keywords": [
+        "쿠바 사태",
+        "메모리 반도체 소외",
+        "수출통제법",
+        "FOMC 의사록 매파적",
+        "무역적자"
+      ],
+      "summaryPoints": [
+        "쿠바 사태로 장 초반 지정학적 긴장감이 고조되었으나 제한적인 충격에 그치며 후반 들어 회복세를 보임.",
+        "트럼프 대통령의 반도체·AI 관련 수출통제법 서명 우회 발효 및 CXMT 군사기업 제외 등의 이슈로 메모리 반도체 및 관련 주식이 소외되거나 약세를 기록함.",
+        "미 연방준비제도(Fed)의 금리 인하 기대감 축소 및 채권 금리 보합세 속에서 S&P 500은 0.16% 하락 마감."
+      ],
+      "macroIndicators": [
+        {
+          "name": "쿠바 사태 공습",
+          "actual": "65년 만의 본토 직접 타격, 군사적 목표 달성",
+          "impact": "지정학적 리스크 프리미엄은 빠르게 소멸되었으며, 유가 및 안전자산 선호 심리에 단기 영향 부여"
+        },
+        {
+          "name": "미국 수출통제법 현대화법안",
+          "actual": "트럼프 대통령의 서명 없이 자동 발효 허용",
+          "impact": "반도체 및 AI 칩 관련 수출 통제 강화로 메모리 및 관련 공급망 주식에 하방 압력으로 작용"
+        },
+        {
+          "name": "11월 상품 무역적자",
+          "actual": "역대 최대 1,627억 달러 기록",
+          "impact": "수입 증가와 수출 감소로 인한 무역적자 확대가 4분기 GDP 성장률 추정치 하향 조정에 영향"
+        }
+      ],
+      "bullPoints": [
+        "지정학적 리스크(쿠바 사태 등)가 단기 충격에 그치며 장 후반 주식 시장이 완연한 회복세를 보임.",
+        "미국 해군력의 호르무즈 해협 및 주요 에너지 수송로 통제로 공급망 안정성 유지."
+      ],
+      "bearPoints": [
+        "반도체 및 AI 칩 수출 통제법 발효로 인해 관련 대형 기술주와 메모리 반도체의 단기적 실적 및 투자 심리 위축.",
+        "미 연방준비제도(Fed)의 금리 인하 기대감 후퇴(골드만삭스 내년 2회 인상 전망) 및 사상 최대 무역적자로 인한 거시경제 둔화 우려."
+      ],
+      "guestHighlights": [
+        {
+          "timestamp": "01:15",
+          "guest": "김현석 (한국경제신문 뉴욕특파원)",
+          "summary": "12월 28일 뉴욕 증시 마감 시황 및 쿠바 사태, 수출통제법, 금리 동향 등 주요 매크로 이슈 분석"
+        }
+      ],
+      "checkpoints": [
+        "S&P 500 지수의 기술적 지지선(7,400선) 유지 여부 집중 모니터링",
+        "내년 2분기 반도체 수출통제법 본격 시행에 따른 공급망 및 실적 영향 점검"
+      ],
+      "isMembersOnly": false,
+      "isUserAdded": false
+    },
+    {
+      "id": "bbg_2026_12_28",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-28",
+      "weekdayKo": "월",
+      "displayDate": "12월 28일",
+      "videoTitle": "Bloomberg Surveillance 12/28/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=SKQK9MyCNrA",
+      "duration": "2:24:22",
+      "sentiment": "자동수집 (챕터 목차)",
+      "sentimentType": "INFO",
+      "keywords": [
+        "자동수집",
+        "공식챕터",
+        "12월28일"
+      ],
+      "summaryPoints": [
+        "원본 영상 'Bloomberg Surveillance 12/28/2026'의 공식 메타데이터 및 챕터(0개)를 자동 수집했습니다.",
+        "무료 AI API 키(GROQ_API_KEY 또는 GEMINI_API_KEY 할당량)가 준비되면 AI 한국어 요약이 자동으로 채워집니다."
+      ],
+      "macroIndicators": [
+        {
+          "name": "방송 핵심 헤드라인",
+          "actual": "Bloomberg Surveillance 12/28/2026",
+          "impact": "상단 '유튜브 원본 영상 바로 보기' 버튼에서 전체 방송을 확인하세요."
+        }
+      ],
+      "bullPoints": [],
+      "bearPoints": [],
+      "guestHighlights": [],
+      "checkpoints": [
+        "GitHub Secrets에 무료 GROQ_API_KEY를 등록하면 카드 등록 없이 AI 한국어 요약이 자동 활성화됩니다."
+      ],
+      "isMembersOnly": false,
+      "isUserAdded": false
+    },
+    {
       "id": "bbg_2026_12_24",
       "channelId": "bloomberg_surveillance",
       "date": "2026-12-24",
