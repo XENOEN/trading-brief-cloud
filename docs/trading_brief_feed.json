@@ -23,6 +23,68 @@
   ],
   "reports": [
     {
+      "id": "hk_2026_12_31",
+      "channelId": "hankyung_wallnow",
+      "date": "2026-12-31",
+      "weekdayKo": "목",
+      "displayDate": "12월 31일",
+      "videoTitle": "[김현석의 월나우-12월31일] 사이버보안 불안…보안주만 좋다 | 그록은 훔쳤나, 안 훔쳤나 | 또 다시 바닥 테스트?",
+      "videoUrl": "https://www.youtube.com/watch?v=OtXWjAXFYq8",
+      "duration": "33:03",
+      "sentiment": "회원 전용 (제목만 기록)",
+      "sentimentType": "INFO",
+      "keywords": [
+        "사이버보안",
+        "보안주",
+        "그록",
+        "바닥 테스트",
+        "미국증시"
+      ],
+      "summaryPoints": [
+        "공개된 제목을 바탕으로 한 사이버보안 관련주 강세 흐름 점검",
+        "인공지능 모델 그록(Grok) 관련 데이터 및 저작권 관련 이슈 주목",
+        "증시의 또 다른 바닥 테스트(저점 확인 과정) 국면 점검"
+      ],
+      "macroIndicators": [
+        {
+          "name": "사이버보안 섹터",
+          "actual": "사이버보안 불안감 속 보안주만 상대적 강세",
+          "impact": "보안 관련 종목들의 개별 수급 및 방어주 성격 주목"
+        },
+        {
+          "name": "그록(Grok) 이슈",
+          "actual": "그록 관련 데이터 출처 및 도용 논란 점검",
+          "impact": "인공지능(AI) 관련 규제 및 리스크 요인으로 작용 가능"
+        },
+        {
+          "name": "증시 바닥 테스트",
+          "actual": "지수의 또 다시 바닥 테스트 진행",
+          "impact": "기술적 지지선 방어 여부와 변동성 확대 대비 필요"
+        }
+      ],
+      "bullPoints": [
+        "사이버보안 섹터의 상대적 우위 및 매수세 유입",
+        "조정 국면 이후 저점 매수 기회 모색 가능성"
+      ],
+      "bearPoints": [
+        "사이버보안 관련 불안 요인 상존",
+        "지수의 바닥 테스트(하단 지지력 확인) 과정에서의 변동성 리스크"
+      ],
+      "guestHighlights": [
+        {
+          "timestamp": "00:00:00",
+          "guest": "김현석 (한경 글로벌마켓)",
+          "summary": "사이버보안주 강세, 그록 관련 이슈 및 증시 바닥 테스트 분석"
+        }
+      ],
+      "checkpoints": [
+        "보안 관련주로의 수급 집중 현상 지속 여부 모니터링",
+        "증시 바닥 테스트 구간에서의 지지선 이탈 여부 신중 관찰"
+      ],
+      "isMembersOnly": true,
+      "isUserAdded": false
+    },
+    {
       "id": "hk_2026_12_30",
       "channelId": "hankyung_wallnow",
       "date": "2026-12-30",
@@ -85,6 +147,42 @@
       "checkpoints": [
         "1월 13일 발표될 12월 미국 소비자물가지수(CPI) 및 인플레이션 고착화 여부 확인.",
         "빅테크 및 메모리 반도체 기업들의 4분기 실적 시즌에서 AI 실적 가시성 검증."
+      ],
+      "isMembersOnly": false,
+      "isUserAdded": false
+    },
+    {
+      "id": "bbg_2026_12_30",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-30",
+      "weekdayKo": "수",
+      "displayDate": "12월 30일",
+      "videoTitle": "Bloomberg Surveillance 12/30/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=JU2a9g8xR-4",
+      "duration": "2:24:13",
+      "sentiment": "자동수집 (챕터 목차)",
+      "sentimentType": "INFO",
+      "keywords": [
+        "자동수집",
+        "공식챕터",
+        "12월30일"
+      ],
+      "summaryPoints": [
+        "원본 영상 'Bloomberg Surveillance 12/30/2026'의 공식 메타데이터 및 챕터(0개)를 자동 수집했습니다.",
+        "무료 AI API 키(GROQ_API_KEY 또는 GEMINI_API_KEY 할당량)가 준비되면 AI 한국어 요약이 자동으로 채워집니다."
+      ],
+      "macroIndicators": [
+        {
+          "name": "방송 핵심 헤드라인",
+          "actual": "Bloomberg Surveillance 12/30/2026",
+          "impact": "상단 '유튜브 원본 영상 바로 보기' 버튼에서 전체 방송을 확인하세요."
+        }
+      ],
+      "bullPoints": [],
+      "bearPoints": [],
+      "guestHighlights": [],
+      "checkpoints": [
+        "GitHub Secrets에 무료 GROQ_API_KEY를 등록하면 카드 등록 없이 AI 한국어 요약이 자동 활성화됩니다."
       ],
       "isMembersOnly": false,
       "isUserAdded": false
