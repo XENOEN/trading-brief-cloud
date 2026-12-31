@@ -23,6 +23,62 @@
   ],
   "reports": [
     {
+      "id": "hk_2027_01_01",
+      "channelId": "hankyung_wallnow",
+      "date": "2027-01-01",
+      "weekdayKo": "금",
+      "displayDate": "1월 01일",
+      "videoTitle": "[김현석의 월나우-1월1일] 트럼프가 망친 마지막 날...\"다리오 황제\" 삭스의 비판 | 앤트로픽 6% 폭락",
+      "videoUrl": "https://www.youtube.com/watch?v=MhuUMYbVhpQ",
+      "duration": "31:08",
+      "sentiment": "매파경계·조정",
+      "sentimentType": "BEARISH",
+      "keywords": [
+        "트럼프",
+        "관세폭탄",
+        "이란공격",
+        "국채금리급등",
+        "앤트로픽"
+      ],
+      "summaryPoints": [
+        "트럼프 당선인의 이란 추가 공격 시사 및 수입 구리·캐나다산 차량/철강 15~35% 관세 부과 발표로 인플레이션(물가 상승) 우려 심화",
+        "미 국채 10년물 금리가 5.20%로 폭등하며 2001년 이후 최고치 기록, S&P 500은 4일 연속 하락세",
+        "AI(인공지능) 리스크 및 사이버 보안 우려로 앤트로픽(-5.55%) 등 AI 관련주 및 반도체(마이크론 9일 연속 하락) 약세 주도"
+      ],
+      "macroIndicators": [
+        {
+          "name": "WTI 원유 (2월물)",
+          "actual": "80.90달러 (+5.95%, 장중 +7%대 폭등)",
+          "impact": "트럼프의 이란 추가 공격 검토 및 원유·원자재 공급망 충격 우려로 연중 최대 상승폭 기록"
+        },
+        {
+          "name": "미 국채 10년물 금리",
+          "actual": "5.20% (+14.4bp, 장중 5% 상향 돌파)",
+          "impact": "2001년 이후 최고치 기록, 연방준비제도(Fed)의 추가 금리 인상 가능성 및 인플레이션 압박 반영"
+        },
+        {
+          "name": "구리 (COMEX 3월물)",
+          "actual": "6.088달러 (+11.11%, 관세 15% 부과 발표)",
+          "impact": "2027년 1월 1일부터 수입 구리 관세 부과 소식에 LME 및 COMEX 재고 쏠림 현상 및 프리미엄 급등"
+        }
+      ],
+      "bullPoints": [
+        "미국 고용시장의 실업수당 청구 건수는 역사적 저점 부근을 유지하며 급격한 경기 침체 시그널은 아직 제한적",
+        "테슬라(4분기 인도량 호조 기대) 등 일부 개별 대형 기술주는 선방하며 주가 방어력 과시"
+      ],
+      "bearPoints": [
+        "트럼프 행정부의 관세 폭탄(구리, 캐나다 차량·철강 등)이 전방위적인 공급 측면 충격과 수입 물가 상승을 유발",
+        "미 국채 금리 급등 및 연준(Fed)의 매파적 스탠스가 장기화되면서 증시 밸류에이션(기업 가치 대비 주가 수준) 부담 가중"
+      ],
+      "guestHighlights": [],
+      "checkpoints": [
+        "다음 주 예정된 ISM 제조업 PMI(구매관리자지수) 및 12월 고용보고서 발표에 따른 연준 통화정책 경로 주시",
+        "AI 관련 보안 및 규제 리스크가 빅테크 실적 및 CAPEX(시설투자) 투자 심리에 미치는 영향 점검"
+      ],
+      "isMembersOnly": false,
+      "isUserAdded": false
+    },
+    {
       "id": "hk_2026_12_31",
       "channelId": "hankyung_wallnow",
       "date": "2026-12-31",
@@ -82,6 +138,103 @@
         "증시 바닥 테스트 구간에서의 주요 기술적 지지선 방어 여부 확인"
       ],
       "isMembersOnly": true,
+      "isUserAdded": false
+    },
+    {
+      "id": "bbg_2026_12_31",
+      "channelId": "bloomberg_surveillance",
+      "date": "2026-12-31",
+      "weekdayKo": "목",
+      "displayDate": "12월 31일",
+      "videoTitle": "Bloomberg Surveillance 12/31/2026",
+      "videoUrl": "https://www.youtube.com/watch?v=0Kie_HsBPE0",
+      "duration": "2:24:13",
+      "sentiment": "지정학적 리스크와 연준(Fed) 금리 우려 속 혼조·경계",
+      "sentimentType": "CAUTIOUS",
+      "keywords": [
+        "이란 공습",
+        "유가 상승",
+        "연준(Fed)",
+        "인플레이션(물가 상승)",
+        "인공지능(AI) 기회"
+      ],
+      "summaryPoints": [
+        "이란 공습 우려로 인해 유가가 상승하고, 이는 주식 시장에 연준(Fed) 관련 리스크와 함께 하방 압력으로 작용함.",
+        "항공권 가격 상승 및 소비재 인플레이션 압력이 지속되면서 소비자 부담과 연준의 정책 대응에 관심이 집중됨.",
+        "기술주 매도세 속에서도 강력한 실적과 저평가된 주식, 그리고 인공지능(AI) 관련 저가 매수 기회가 2027년 강세론의 근거로 제시됨."
+      ],
+      "macroIndicators": [
+        {
+          "name": "이란 공습 및 지정학적 리스크",
+          "actual": "이란 공습 우려로 유가 상승 및 주식시장 타격, 추가 확전 가능성 제기",
+          "impact": "에너지 가격 변동성 확대 및 안전자산 선호 심리 자극"
+        },
+        {
+          "name": "미국 연방준비제도(Fed, 연준) 통화정책",
+          "actual": "낮은 실업수준을 근거로 연준의 추가 금리 인상 가능성 및 2027초 시장과의 마찰 우려",
+          "impact": "유동성 축소 및 밸류에이션(기업 가치 대비 주가 수준) 부담 가중"
+        },
+        {
+          "name": "인플레이션 및 소비자 물가",
+          "actual": "항공권 등 지속적인 물가 상승세와 소비자에 전가되는 비용 부담",
+          "impact": "실질 소득 감소 및 소비 둔화 우려"
+        }
+      ],
+      "bullPoints": [
+        "강력한 기업 실적과 할인된 주가(저평가 매력)가 2027년 강세장(Bull Case)을 지지함",
+        "기술주 매도세 저변에 가려진 잘못 가격 책정된(미스프라이싱된) 인공지능(AI) 관련 투자 기회 존재"
+      ],
+      "bearPoints": [
+        "이란 관련 지정학적 긴장 고조 및 원유 가격 상승이 인플레이션 자극",
+        "낮은 실업률을 방패 삼아 연준(Fed)이 추가 긴축(금리 인상)에 나설 경우 증시 하방 압력 확대"
+      ],
+      "guestHighlights": [
+        {
+          "timestamp": "04:16",
+          "guest": "Cameron Dawson (NewEdge Wealth)",
+          "summary": "2027년 초 시장이 연준(Fed)의 정책 방향과 마찰을 빚을 가능성 진단"
+        },
+        {
+          "timestamp": "17:20",
+          "guest": "Col. Wayne Sanders (Ret.)",
+          "summary": "신규 이란 공습이 더 넓은 중동 지역 분쟁으로 확전될 가능성 분석"
+        },
+        {
+          "timestamp": "52:13",
+          "guest": "Amy Wu Silverman (RBC Capital Markets)",
+          "summary": "숨겨진 시장 상관관계가 매도세를 더욱 증폭시킬 리스크 경고"
+        },
+        {
+          "timestamp": "1:04:34",
+          "guest": "Sean Cudahy (The Points Guy)",
+          "summary": "지속해서 상승하는 항공권 가격과 꺾이지 않는 여행 수요 트렌드 점검"
+        },
+        {
+          "timestamp": "1:30:06",
+          "guest": "Elizabeth Renter (Life360)",
+          "summary": "소비자들에게 전가되는 인플레이션 압력과 비용 부담 분석"
+        },
+        {
+          "timestamp": "1:39:45",
+          "guest": "Sylvia Jablonski (Defiance ETFs)",
+          "summary": "탄탄한 실적과 할인된 주가 밸류에이션을 바탕으로 한 2027년 강세장 전망"
+        },
+        {
+          "timestamp": "1:53:22",
+          "guest": "David Welch",
+          "summary": "중국산 차량 금지 조치가 미국 완성차 업체들에 제공할 15년간의 추격 기회 평가"
+        },
+        {
+          "timestamp": "2:15:07",
+          "guest": "Dan Ives (Yorkville Ives & Co)",
+          "summary": "기술주 매도 국면 속에 가려진 저평가된 인공지능(AI) 투자 기회 조명"
+        }
+      ],
+      "checkpoints": [
+        "이란 관련 중동 지정학적 리스크 심화에 따른 유가 추이 및 에너지 섹터 변동성 주시",
+        "낮은 실업률 지표 발표 이후 연준(Fed)의 추가 금리 인상 가능성과 시장 금리 반응 모니터링"
+      ],
+      "isMembersOnly": false,
       "isUserAdded": false
     },
     {
